@@ -18,6 +18,7 @@
 #include <helpers/AdvertDataHelpers.h>
 #include <helpers/TxtDataHelpers.h>
 #include <helpers/CommonCLI.h>
+#include <helpers/ZtsNode.h>
 #include <helpers/StatsFormatHelper.h>
 #include <helpers/ClientACL.h>
 #include <helpers/ReplyEchoGuard.h>
@@ -236,4 +237,11 @@ public:
   void clearStats() override;
   void handleCommand(uint32_t sender_timestamp, char* command, char* reply);
   void loop();
+
+  // Zero-Hop Time Sync (see docs/zts.md)
+  ZtsNode zts;
+  void onRawDataRecv(mesh::Packet* pkt) override { zts.onRawDataRecv(pkt); }
+  mesh::PreSendAction onPreSend(mesh::Packet* pkt, uint32_t& defer_ms) override { return zts.onPreSend(pkt, defer_ms); }
+  void onPreSendAborted(mesh::Packet* pkt) override { zts.onPreSendAborted(pkt); }
+  bool handleZtsCommand(const char* args, char* reply) override { return zts.handleCommand(args, reply); }
 };

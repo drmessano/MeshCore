@@ -307,6 +307,11 @@ public:
   virtual void clearStats() = 0;
   virtual void applyTempRadioParams(float freq, float bw, uint8_t sf, uint8_t cr, int timeout_mins) = 0;
 
+  // Zero-Hop Time Sync (`zts ...`). Return false if this firmware has no ZTS support.
+  virtual bool handleZtsCommand(const char* args, char* reply) {
+    return false;
+  }
+
   virtual void startRegionsLoad() {
     // no op by default
   }

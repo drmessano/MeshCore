@@ -102,6 +102,16 @@ public:
 
 typedef uint32_t  DispatcherAction;
 
+/**
+ * \brief  Result of Dispatcher::onPreSend().
+*/
+enum PreSendAction {
+  PRESEND_GO,        // transmit now
+  PRESEND_GO_HELD,   // transmit now, but the hook deliberately waited, so re-check the channel first
+  PRESEND_DEFER,     // put the packet back in the outbound queue, retry after 'defer_ms'
+  PRESEND_DROP       // discard the packet
+};
+
 #define ACTION_RELEASE           (0)
 #define ACTION_MANUAL_HOLD       (1)
 #define ACTION_RETRANSMIT(pri)   (((uint32_t)1 + (pri))<<24)
@@ -120,6 +130,7 @@ class Dispatcher {
   Packet* outbound;  // current outbound packet
   unsigned long outbound_expiry, outbound_start, total_air_time, rx_air_time;
   unsigned long next_tx_time;
+  unsigned long last_rx_millis;
   unsigned long cad_busy_start;
   unsigned long radio_nonrx_start;
   unsigned long next_floor_calib_time, next_agc_reset_time;
@@ -145,6 +156,7 @@ protected:
     outbound = NULL;
     total_air_time = rx_air_time = 0;
     next_tx_time = ms.getMillis();
+    last_rx_millis = 0;
     cad_busy_start = 0;
     next_floor_calib_time = next_agc_reset_time = 0;
     _err_flags = 0;
@@ -156,6 +168,16 @@ protected:
   }
 
   virtual DispatcherAction onRecvPacket(Packet* pkt) = 0;
+
+  /**
+   * \brief  Called just before an outbound packet is handed to the radio (after the channel looked free).
+   *         May modify the packet, and may block briefly (eg. to hold a timestamp until it is true).
+   * \param  defer_ms  (OUT) for PRESEND_DEFER, how long to wait before the next attempt
+  */
+  virtual PreSendAction onPreSend(Packet* pkt, uint32_t& defer_ms) { return PRESEND_GO; }
+
+  /** \brief  The channel went busy after onPreSend() returned PRESEND_GO_HELD. The packet is re-queued. */
+  virtual void onPreSendAborted(Packet* pkt) { }
 
   virtual void logRxRaw(float snr, float rssi, const uint8_t raw[], int len) { }   // custom hook
 
@@ -180,6 +202,9 @@ public:
   Packet* obtainNewPacket();
   void releasePacket(Packet* packet);
   void sendPacket(Packet* packet, uint8_t priority, uint32_t delay_millis=0);
+
+  /** \returns  millis() taken as soon as the radio driver reported the most recent received packet. */
+  unsigned long getLastRxMillis() const { return last_rx_millis; }
 
   unsigned long getTotalAirTime() const { return total_air_time; }
   unsigned long getReceiveAirTime() const {return rx_air_time; }

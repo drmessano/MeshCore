@@ -196,6 +196,7 @@ void Dispatcher::checkRecv() {
     uint8_t raw[MAX_TRANS_UNIT+1];
     int len = _radio->recvRaw(raw, MAX_TRANS_UNIT);
     if (len > 0) {
+      last_rx_millis = _ms->getMillis();   // as close to RxDone as we can get here (see helpers/ZeroHopTimeSync)
       logRxRaw(_radio->getLastSNR(), _radio->getLastRSSI(), raw, len);
 
       pkt = _mgr->allocNew();
@@ -306,6 +307,25 @@ void Dispatcher::checkSend() {
 
   outbound = _mgr->getNextOutbound(_ms->getMillis());
   if (outbound) {
+    uint32_t defer_ms = 0;
+    PreSendAction ps = onPreSend(outbound, defer_ms);
+    if (ps == PRESEND_DROP) {
+      _mgr->free(outbound);
+      outbound = NULL;
+      return;
+    }
+    if (ps == PRESEND_DEFER) {
+      _mgr->queueOutbound(outbound, 0, futureMillis(defer_ms));
+      outbound = NULL;
+      return;
+    }
+    if (ps == PRESEND_GO_HELD && _radio->isReceiving()) {   // the hook waited, and the channel got busy meanwhile
+      onPreSendAborted(outbound);
+      _mgr->queueOutbound(outbound, 0, futureMillis(getCADFailRetryDelay()));
+      outbound = NULL;
+      return;
+    }
+
     int len = 0;
     uint8_t raw[MAX_TRANS_UNIT];
 

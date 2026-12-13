@@ -238,6 +238,10 @@ void CommonCLI::handleCommand(uint32_t sender_timestamp, char* command, char* re
       } else {
         strcpy(reply, "(ERR: clock cannot go backwards)");
       }
+    } else if (memcmp(command, "zts", 3) == 0 && (command[3] == 0 || command[3] == ' ')) {
+      if (!_callbacks->handleZtsCommand(&command[3], reply)) {
+        strcpy(reply, "ERR: ZTS not supported on this firmware");
+      }
     } else if (memcmp(command, "neighbors", 9) == 0) {
       _callbacks->formatNeighborsReply(reply);
     } else if (memcmp(command, "neighbor.remove ", 16) == 0) {
