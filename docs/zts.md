@@ -21,7 +21,7 @@ them, and nobody forwards them. Time therefore moves exactly one trusted link at
 
 | Role | Gets time from | Listens for ZTS | Originates | Passes it on |
 |---|---|---|---|---|
-| **Anchor** | GPS, battery RTC or an operator-set clock | only if its own source is lost | yes (stratum 1) | no |
+| **Anchor** | GPS, NTP/serial feed, battery RTC or an operator-set clock | only if its own source is lost | yes (stratum 1) | no |
 | **Relay** | a trusted neighbour | yes | no | yes (stratum + 1) |
 | **Listener** | a trusted neighbour | yes | no | no |
 
@@ -56,8 +56,11 @@ zts source gps
 zts role anchor
 ```
 
-Use `zts source rtc` for a battery-backed RTC or `zts source manual` if you set the clock by hand
-(`time <epoch>`). An Anchor refuses to run on a clock that has never been set.
+Use `zts source rtc` for a battery-backed RTC, `zts source manual` if you set the clock by hand
+(`time <epoch>`), or `zts source ntp` if a computer feeds it time (see [Feeding an anchor from NTP or a serial clock](#feeding-an-anchor-from-ntp-or-a-serial-clock)).
+An Anchor refuses to run on a clock that has never been set.
+
+The source is just the **trust label** the anchor announces. Receivers see it in the packet but treat all of them the same.
 
 **2. On each Relay**, trust the node *one hop closer to the anchor*, then enable the role:
 
@@ -88,7 +91,9 @@ Nodes with several trusted neighbours simply take whichever wave arrives first a
 |---|---|
 | `zts` or `zts status` | role, current stratum, seconds since sync, offset applied at last sync, last wave id, trust count. Shows `HOLD` if a large jump is waiting for confirmation |
 | `zts role anchor\|relay\|listener\|off` | set the role. `off` ignores and sends nothing |
-| `zts source gps\|rtc\|manual` | anchor only: where time comes from. `gps` needs a current fix with time applied |
+| `zts source gps\|ntp\|rtc\|manual` | anchor only: the trust label, and what must be true before it transmits. `gps` needs a current fix with time applied; `rtc`, `ntp` and `manual` need a clock that is set to a plausible date |
+| `zts time <epoch_ms>` | anchor (or off) only: set the clock with millisecond precision, forwards **or backwards**. Used by `tools/zts_feed.py`. Replies `OK offset=+12ms` |
+| `zts maxage <minutes>` | anchor only, 0-10080, default 0 (off). With `ntp` or `manual` sources the anchor goes quiet (and listens like a relay) unless `zts time` was received within this time |
 | `zts interval <minutes>` | anchor only, 1-1440, default 60 |
 | `zts trust add <pubkey>` | trust a neighbour (64 hex chars). Up to 16 |
 | `zts trust del <prefix>` | remove by key prefix (at least 4 hex chars, must match exactly one key) |
@@ -96,6 +101,58 @@ Nodes with several trusted neighbours simply take whichever wave arrives first a
 
 All settings, the trust list, the anchor's sequence counter and replay state are stored in flash (`/zts.bin`) and
 survive reboot.
+
+## Feeding an anchor from NTP or a serial clock
+
+`tools/zts_feed.py` runs on a computer next to the anchor, reads good time, and keeps the anchor's clock set over the
+anchor's USB serial CLI. Time comes from **either** an NTP server **or** a serial clock sending NMEA. It needs Python 3
+and, for serial ports, `pip install pyserial`.
+
+```
+# from NTP (your own stratum 1 box, or any server)
+python3 tools/zts_feed.py --anchor /dev/cu.usbserial-0001 --ntp 192.168.1.5
+
+# from a serial clock sending NMEA RMC at 9600 baud
+python3 tools/zts_feed.py --anchor /dev/cu.usbserial-0001 --clock-port /dev/cu.usbserial-FTDI
+```
+
+Once on the anchor: `zts role anchor`. The tool sets `zts source` and `zts maxage` itself on start, then sends
+`zts time` every `--interval` seconds (default 900). If the tool or the clock stops, the anchor goes quiet after
+`--max-age` minutes (default 3 intervals, at least 30) instead of announcing a drifting clock.
+
+| Option | Meaning |
+|---|---|
+| `--source gps\|ntp\|rtc\|manual` | the trust label the anchor announces. Default `ntp` for `--ntp`, `manual` for a serial clock. `gps` and `rtc` are not covered by the feed timeout |
+| `--latency-ms` | delay between writing the command and the node applying it (USB-serial plus the node's loop). Added to the time sent. Default 0 |
+| `--format rmc\|zda\|nmea\|strptime` | serial line format. Default `rmc`. `nmea` accepts either; `strptime` needs `--strptime-format` |
+| `--mark first\|last` | which byte of the line is the on-time mark (default `first`) |
+| `--line-offset-ms` | how long after the stated time the mark byte is sent. Measure it with `--calibrate-ntp` |
+| `--dry-run`, `--once`, `--no-configure` | read-only trial, single update, skip sending `source`/`maxage` |
+
+### Masterclock NTP100 (GPS option) over NMEA
+
+Per the NTP100 manual (NMEA Messages, pp. 37-40):
+
+1. In WinDiscovery: **Output Control > NMEA**, tick **RMC only**. NMEA output is off by default, and more than two
+   sentences can make the clock send them every other second.
+2. RS-232 port settings: default is **9600 baud, 8 data bits, no parity, 1 stop bit**.
+3. The DB-9 is real **RS-232 levels**. Use a USB-to-RS-232 adapter to the computer. Do not connect it to a 3.3 V UART pin.
+4. Prefer **RMC over ZDA**. The manual says ZDA is sent regardless of reference lock, while all other sentences need a
+   locked GPS receiver. RMC therefore stops (or reports status `V`) when the clock loses GPS, and the tool ignores it. A
+   ZDA feed would keep announcing a free-running time.
+
+The manual does not say where in the second the sentence starts. Measure it against the clock's own NTP service:
+
+```
+python3 tools/zts_feed.py --clock-port /dev/cu.usbserial-FTDI --calibrate-ntp 192.168.1.5
+```
+
+It averages about 30 lines and prints `use: --line-offset-ms N`. Put that value (and the same `--mark`) in your normal command.
+The standard deviation it prints is the serial/USB jitter to expect on each update.
+
+Accuracy notes: the time is taken when the first byte of the line reaches the computer, so USB-serial buffering and OS
+scheduling add jitter (several to tens of ms). The anchor can only do as well as that. A hardware PPS input would do
+better and is not implemented.
 
 ## How the clock is corrected
 
@@ -124,7 +181,7 @@ If something else sets the clock (the `time` command, GPS, a phone), ZTS follows
 | Symptom | Likely cause |
 |---|---|
 | `not synced` forever | the sender's key isn't on this node's trust list, or it is out of direct radio range (ZTS never goes through a repeater) |
-| Anchor sends nothing | `zts source gps` without a fix, or `rtc`/`manual` with the clock never set |
+| Anchor sends nothing | `zts source gps` without a fix, `rtc`/`manual`/`ntp` with the clock never set, or `zts maxage` is on and no `zts time` has arrived recently (check `zts status` for `fed=`) |
 | Node syncs once then never again | it is hearing a worse source inside the 30 min hold-off, or the anchor's sequence counter went backwards (should not happen; the anchor protects against it) |
 | `HOLD` in status | a neighbour claims a time more than 1 hour off. Fix the clock manually with `time <epoch>`, or get a second trusted neighbour to confirm |
 | Offsets of tens of ms | normal until tuned: see below |
@@ -161,6 +218,7 @@ Signed message: `"MCZTS1" || body[0..34]`. Wave id: first 8 bytes of
 
 ## Differences from the draft spec
 
+- Added `zts time`, `zts source ntp` and `zts maxage` for externally fed anchors, and the host tool `tools/zts_feed.py`.
 - `wave_seq` is `max(previous + 1, minutes since 2025-01-01)`, so wiping an anchor's flash can't make it reuse old numbers.
 - Per-anchor last sequence numbers are persisted across reboots.
 - Slew is done in software; the RTC only has whole seconds and is stepped to the whole second.
@@ -176,3 +234,4 @@ Signed message: `"MCZTS1" || body[0..34]`. Wave id: first 8 bytes of
 | `src/helpers/ZtsNode.{h,cpp}` | binds it to Mesh, radio, RTC, identity, flash and the `zts` CLI |
 | `src/Dispatcher.{h,cpp}` | `getLastRxMillis()`, `onPreSend()`, `onPreSendAborted()` hooks |
 | `test/test_zts/` | host tests: `pio test -e native -f test_zts` |
+| `tools/zts_feed.py` | feeder: NTP or serial clock to anchor. Tests: `python3 tools/test_zts_feed.py` |

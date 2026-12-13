@@ -67,6 +67,8 @@ static const uint8_t  SEEN_WAVES      = 16;
 static const uint8_t  MAX_TRUSTED     = 16;
 static const uint8_t  MAX_ANCHORS     = 4;
 static const uint32_t MIN_PLAUSIBLE_EPOCH = 1735689600;  // 2025-01-01, below this an RTC is "not set"
+static const uint64_t MAX_PLAUSIBLE_EPOCH = 4102444800ULL;  // 2100-01-01
+static const uint32_t MAX_AGE_LIMIT_MIN = 10080;        // longest allowed feed timeout (7 days)
 
 // ---- platform interface ---------------------------------------------------------------------------
 class Host {
@@ -126,6 +128,18 @@ public:
   // Anchor only: tell ZTS the exact time from a precise source so sub-second phase is right.
   void alignToSource(uint64_t epoch_ms);
 
+  // External time feed (the `zts time` command, used by tools/zts_feed.py).
+  // Sets the clock to `epoch_ms` with millisecond phase, forwards or backwards, and counts as a fresh feed.
+  // Only allowed while the role is Anchor or Off. `applied_offset_ms` receives (new - previous).
+  bool setTimeMs(uint64_t epoch_ms, int64_t& applied_offset_ms);
+
+  // If > 0, an Anchor whose source is NTP or MANUAL stops transmitting unless setTimeMs() was called
+  // within this many minutes, so a dead feeder cannot leave a drifting clock announced as authoritative.
+  void setMaxAgeMinutes(uint32_t m);
+  uint32_t getMaxAgeMinutes() const { return _max_age_min; }
+  bool feedFresh() const;
+  uint32_t feedAgeSeconds() const;     // UINT32_MAX if never fed since boot
+
   // ---- state ----
   uint64_t nowEpochMs();
   bool isSynced() const { return _synced; }
@@ -150,7 +164,8 @@ private:
   struct Anchor { uint8_t pfx[4]; uint32_t seq; bool used; };
 
   Host& _h;
-  Role _role; Source _cfg_source; uint32_t _interval_min;
+  Role _role; Source _cfg_source; uint32_t _interval_min; uint32_t _max_age_min;
+  bool _fed; uint32_t _fed_ms;
   uint8_t _trust[MAX_TRUSTED][PUBKEY_LEN]; uint8_t _n_trust;
   Anchor _anchors[MAX_ANCHORS];
   uint8_t _anchor_rr;
@@ -168,6 +183,7 @@ private:
   Regen _regen; Hold _hold;
 
   void load(); void save();
+  Source anchorSourceNow();
   int findTrusted(const uint8_t pfx[8]) const;
   bool seenWave(const uint8_t id[8]) const;
   void addSeen(const uint8_t id[8]);

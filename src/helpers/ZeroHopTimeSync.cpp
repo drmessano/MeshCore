@@ -44,11 +44,13 @@ void buildSignedMessage(const uint8_t body[BODY_LEN], uint8_t out[SIGNED_MSG_LEN
 }
 
 // ---- persistence layout ----------------------------------------------------------------------------
-// "ZTS1" role source interval(u16) wave_seq(u32) n_trust n_anchors trust[16][32] anchors[4]{pfx[4], seq u32}
-static const size_t STATE_LEN = 14 + MAX_TRUSTED * PUBKEY_LEN + MAX_ANCHORS * 8;
+// "ZTS2" role source interval(u16) wave_seq(u32) n_trust n_anchors trust[16][32] anchors[4]{pfx[4], seq u32} max_age(u16)
+// "ZTS1" is the same without the trailing max_age and is still accepted on load.
+static const size_t STATE_LEN_V1 = 14 + MAX_TRUSTED * PUBKEY_LEN + MAX_ANCHORS * 8;
+static const size_t STATE_LEN = STATE_LEN_V1 + 2;
 
 TimeSync::TimeSync(Host& host) : _h(host) {
-  _role = ROLE_OFF; _cfg_source = SRC_MANUAL; _interval_min = INTERVAL_MIN_DEFAULT;
+  _role = ROLE_OFF; _cfg_source = SRC_MANUAL; _interval_min = INTERVAL_MIN_DEFAULT; _max_age_min = 0; _fed = false; _fed_ms = 0;
   memset(_trust, 0, sizeof(_trust)); _n_trust = 0;
   memset(_anchors, 0, sizeof(_anchors)); _anchor_rr = 0;
   _wave_seq = 0;
@@ -70,7 +72,9 @@ void TimeSync::begin() {
 void TimeSync::load() {
   uint8_t b[STATE_LEN];
   size_t n = _h.loadState(b, sizeof(b));
-  if (n != STATE_LEN || memcmp(b, "ZTS1", 4) != 0) return;
+  bool v2 = (n == STATE_LEN && memcmp(b, "ZTS2", 4) == 0);
+  bool v1 = (n == STATE_LEN_V1 && memcmp(b, "ZTS1", 4) == 0);
+  if (!v1 && !v2) return;
   if (b[4] > ROLE_LISTENER || b[5] > SRC_MANUAL) return;
   _role = (Role)b[4]; _cfg_source = (Source)b[5];
   uint32_t iv = b[6] | (b[7] << 8);
@@ -85,12 +89,16 @@ void TimeSync::load() {
     _anchors[i].seq = get32(ap + i * 8 + 4);
     _anchors[i].used = i < na;
   }
+  if (v2) {
+    uint32_t ma = b[STATE_LEN_V1] | (b[STATE_LEN_V1 + 1] << 8);
+    _max_age_min = ma <= MAX_AGE_LIMIT_MIN ? ma : 0;
+  }
 }
 
 void TimeSync::save() {
   uint8_t b[STATE_LEN];
   memset(b, 0, sizeof(b));
-  memcpy(b, "ZTS1", 4);
+  memcpy(b, "ZTS2", 4);
   b[4] = _role; b[5] = _cfg_source; b[6] = _interval_min & 0xFF; b[7] = _interval_min >> 8;
   put32(&b[8], _wave_seq);
   b[12] = _n_trust;
@@ -101,6 +109,7 @@ void TimeSync::save() {
   memcpy(&b[14], _trust, sizeof(_trust));
   uint8_t* ap = &b[14 + MAX_TRUSTED * PUBKEY_LEN];
   for (uint8_t i = 0; i < na; i++) { memcpy(ap + i * 8, packed[i].pfx, 4); put32(ap + i * 8 + 4, packed[i].seq); }
+  b[STATE_LEN_V1] = _max_age_min & 0xFF; b[STATE_LEN_V1 + 1] = _max_age_min >> 8;
   _h.saveState(b, sizeof(b));
 }
 
@@ -114,6 +123,36 @@ void TimeSync::setIntervalMinutes(uint32_t m) {
   if (m < 1) m = 1;
   if (m > 1440) m = 1440;
   _interval_min = m; _originate_armed = false; save();
+}
+
+void TimeSync::setMaxAgeMinutes(uint32_t m) {
+  _max_age_min = m > MAX_AGE_LIMIT_MIN ? MAX_AGE_LIMIT_MIN : m;
+  save();
+}
+
+uint32_t TimeSync::feedAgeSeconds() const { return _fed ? (uint32_t)(_h.millis() - _fed_ms) / 1000 : 0xFFFFFFFFUL; }
+
+bool TimeSync::feedFresh() const {
+  if (!_fed) return false;
+  return _max_age_min == 0 || (uint32_t)(_h.millis() - _fed_ms) < _max_age_min * 60000UL;
+}
+
+bool TimeSync::setTimeMs(uint64_t epoch_ms, int64_t& applied) {
+  applied = 0;
+  if (_role != ROLE_ANCHOR && _role != ROLE_OFF) return false;       // relays and listeners take time from ZTS only
+  if (epoch_ms < (uint64_t)MIN_PLAUSIBLE_EPOCH * 1000ULL || epoch_ms >= MAX_PLAUSIBLE_EPOCH * 1000ULL) return false;
+  applied = (int64_t)epoch_ms - (int64_t)nowEpochMs();
+  setClockMs(epoch_ms);
+  _fed = true; _fed_ms = _h.millis();
+  return true;
+}
+
+// Source as seen by the anchor logic: the platform's view, plus the feed-timeout rule for fed sources.
+Source TimeSync::anchorSourceNow() {
+  Source s = _h.anchorSource(_cfg_source);
+  if (s == SRC_NONE) return SRC_NONE;
+  if (_max_age_min > 0 && (_cfg_source == SRC_NTP || _cfg_source == SRC_MANUAL) && !feedFresh()) return SRC_NONE;
+  return s;
 }
 
 bool TimeSync::trustAdd(const uint8_t pub[PUBKEY_LEN]) {
@@ -230,7 +269,7 @@ uint8_t TimeSync::currentStratum() {
 
 void TimeSync::onRawReceived(const uint8_t* payload, size_t len, uint32_t rx_millis, size_t wire_len) {
   if (_role == ROLE_OFF) return;
-  if (_role == ROLE_ANCHOR && _h.anchorSource(_cfg_source) != SRC_NONE) return;   // anchor listens only if its source is lost
+  if (_role == ROLE_ANCHOR && anchorSourceNow() != SRC_NONE) return;   // anchor listens only if its source is lost
 
   Wire w;
   if (!decode(payload, len, w)) return;
@@ -308,7 +347,7 @@ void TimeSync::queuePacket(uint8_t flags, uint8_t stratum, const uint8_t anchor_
 }
 
 void TimeSync::originate() {
-  Source src = _h.anchorSource(_cfg_source);
+  Source src = anchorSourceNow();
   if (src == SRC_NONE) return;
   uint64_t now_ms = nowEpochMs();
   uint32_t epoch_s = (uint32_t)(now_ms / 1000ULL);
@@ -378,7 +417,7 @@ void TimeSync::loop() {
   }
 
   if (_role == ROLE_ANCHOR) {
-    if (_h.anchorSource(_cfg_source) == SRC_NONE) { _originate_armed = false; return; }
+    if (anchorSourceNow() == SRC_NONE) { _originate_armed = false; return; }
     if (!_originate_armed) { _originate_armed = true; _next_originate_ms = now + 5000; return; }  // let the clock settle
     if ((int32_t)(now - _next_originate_ms) >= 0) {
       originate();
@@ -393,13 +432,18 @@ void TimeSync::formatStatus(char* out, size_t cap) {
   static const char* roles[] = { "off", "anchor", "relay", "listener" };
   char wave[17] = "-";
   if (_has_last_wave) for (int i = 0; i < 8; i++) snprintf(&wave[i * 2], 3, "%02x", _last_wave[i]);
+  char feed[40] = "";
+  if (_role == ROLE_ANCHOR && (_cfg_source == SRC_NTP || _cfg_source == SRC_MANUAL)) {
+    if (_fed) snprintf(feed, sizeof(feed), " fed=%lus/%um", (unsigned long)feedAgeSeconds(), (unsigned)_max_age_min);
+    else snprintf(feed, sizeof(feed), " not-fed/%um", (unsigned)_max_age_min);
+  }
   if (_synced) {
     uint32_t ago = (uint32_t)(_h.millis() - _last_sync_ms) / 1000;
-    snprintf(out, cap, "role=%s stratum=%u last_sync=%lus ago offset=%ldms wave=%s trusted=%u%s",
+    snprintf(out, cap, "role=%s stratum=%u last_sync=%lus ago offset=%ldms wave=%s trusted=%u%s%s",
              roles[_role], (unsigned)currentStratum(), (unsigned long)ago, (long)_last_offset_ms, wave,
-             (unsigned)_n_trust, _hold.valid ? " HOLD(pending confirm)" : "");
+             (unsigned)_n_trust, feed, _hold.valid ? " HOLD(pending confirm)" : "");
   } else {
-    snprintf(out, cap, "role=%s not synced wave=%s trusted=%u%s", roles[_role], wave, (unsigned)_n_trust,
+    snprintf(out, cap, "role=%s not synced wave=%s trusted=%u%s%s", roles[_role], wave, (unsigned)_n_trust, feed,
              _hold.valid ? " HOLD(pending confirm)" : "");
   }
 }

@@ -52,6 +52,7 @@ zts::Source ZtsNode::anchorSource(zts::Source configured) {
       return (gps && gps->isValid() && !gps->waitingTimeSync()) ? zts::SRC_GPS : zts::SRC_NONE;
     }
     case zts::SRC_RTC:
+    case zts::SRC_NTP:      // fed over the CLI by tools/zts_feed.py; freshness is enforced inside TimeSync
     case zts::SRC_MANUAL:
       return rtcGet() >= zts::MIN_PLAUSIBLE_EPOCH ? configured : zts::SRC_NONE;   // refuse to anchor on an unset clock
     default:
@@ -88,7 +89,9 @@ void ZtsNode::saveState(const uint8_t* buf, size_t len) {
 // ---- CLI -------------------------------------------------------------------------------------------
 //   zts | zts status
 //   zts role anchor|relay|listener|off
-//   zts source gps|rtc|manual         (anchor only: where the time comes from)
+//   zts source gps|ntp|rtc|manual     (anchor only: where the time comes from)
+//   zts time <epoch_ms>               (anchor only: set the clock, ms precision, forward or back)
+//   zts maxage <minutes>              (anchor only: 0 = off. ntp/manual anchors go quiet if not fed this recently)
 //   zts interval <minutes>            (anchor only)
 //   zts trust add <64-hex pubkey> | del <hex prefix, >=4 chars> | list
 
@@ -115,10 +118,23 @@ bool ZtsNode::handleCommand(const char* a, char* reply) {
   } else if (word(a, "source")) {
     zts::Source s;
     if (word(a, "gps")) s = zts::SRC_GPS;
+    else if (word(a, "ntp")) s = zts::SRC_NTP;
     else if (word(a, "rtc")) s = zts::SRC_RTC;
     else if (word(a, "manual")) s = zts::SRC_MANUAL;
-    else { strcpy(reply, "Usage: zts source gps|rtc|manual"); return true; }
+    else { strcpy(reply, "Usage: zts source gps|ntp|rtc|manual"); return true; }
     _ts.setSource(s);
+    strcpy(reply, "OK");
+  } else if (word(a, "time")) {
+    char* end = NULL;
+    unsigned long long ms = strtoull(a, &end, 10);
+    int64_t off = 0;
+    if (end == a || *end != 0) { strcpy(reply, "Usage: zts time <epoch_ms>"); return true; }
+    if (!_ts.setTimeMs((uint64_t)ms, off)) { strcpy(reply, "ERR: anchor/off role only, and time must be 2025-2099"); return true; }
+    snprintf(reply, 150, "OK offset=%+ldms", (long)off);
+  } else if (word(a, "maxage")) {
+    int m = atoi(a);
+    if (m < 0 || m > (int)zts::MAX_AGE_LIMIT_MIN) { strcpy(reply, "ERR: maxage is 0-10080 minutes"); return true; }
+    _ts.setMaxAgeMinutes(m);
     strcpy(reply, "OK");
   } else if (word(a, "interval")) {
     int m = atoi(a);
@@ -147,7 +163,7 @@ bool ZtsNode::handleCommand(const char* a, char* reply) {
       strcpy(reply, "Usage: zts trust add <pubkey>|del <prefix>|list");
     }
   } else {
-    strcpy(reply, "Usage: zts [status|role|source|interval|trust]");
+    strcpy(reply, "Usage: zts [status|role|source|time|maxage|interval|trust]");
   }
   return true;
 }

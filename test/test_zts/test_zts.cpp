@@ -718,3 +718,112 @@ TEST(ZtsConfig, StatusStringMentionsKeyFacts) {
   EXPECT_NE(strstr(s, "stratum=1"), (char*)NULL);
   EXPECT_NE(strstr(s, "abababababababab"), (char*)NULL);
 }
+
+// ---------------------------------------------------------------------------------------------------
+// external feed: `zts time`, NTP source, feed timeout
+// ---------------------------------------------------------------------------------------------------
+
+TEST(ZtsFeed, SetTimeKeepsMillisecondPhaseForwardAndBack) {
+  reset_sim();
+  Node anc(1, ROLE_ANCHOR);
+  int64_t off = 0;
+  uint64_t target = T0_MS + sim_ms + 7123;                  // 7.123 s ahead, off a second boundary
+  ASSERT_TRUE(anc.ts.setTimeMs(target, off));
+  EXPECT_NEAR(off, 7123, 2);
+  EXPECT_NEAR((double)anc.ts.nowEpochMs(), (double)target, 2);
+  EXPECT_EQ(anc.ts.nowEpochMs() % 1000 / 100, (target % 1000) / 100);   // sub-second phase preserved
+  sim_ms += 2500;
+  target = T0_MS + sim_ms - 3456;                           // now go backwards
+  ASSERT_TRUE(anc.ts.setTimeMs(target, off));
+  EXPECT_NEAR(off, -(7123 + 3456), 2);     // clock was 7.123 s ahead of true time
+  EXPECT_NEAR((double)anc.ts.nowEpochMs(), (double)target, 2);
+  EXPECT_EQ(anc.host.rtcGet(), (uint32_t)(target / 1000));      // RTC stepped to the whole second
+}
+
+TEST(ZtsFeed, SetTimeRejectsImplausibleAndWrongRole) {
+  reset_sim();
+  Node anc(1, ROLE_ANCHOR), relay(2, ROLE_RELAY), lis(3, ROLE_LISTENER), off_node(4, ROLE_OFF);
+  int64_t off;
+  EXPECT_FALSE(anc.ts.setTimeMs(1000, off));                           // 1970
+  EXPECT_FALSE(anc.ts.setTimeMs(1700000000000ULL, off));               // 2023: before the plausible floor
+  EXPECT_FALSE(anc.ts.setTimeMs(4200000000000ULL, off));               // beyond 2100
+  EXPECT_TRUE(anc.ts.setTimeMs(T0_MS + sim_ms, off));
+  EXPECT_FALSE(relay.ts.setTimeMs(T0_MS + sim_ms, off));
+  EXPECT_FALSE(lis.ts.setTimeMs(T0_MS + sim_ms, off));
+  EXPECT_TRUE(off_node.ts.setTimeMs(T0_MS + sim_ms, off));
+}
+
+static size_t waves_over(Node& n, uint32_t ms) { size_t b = n.host.txq.size(); run(n, ms); return n.host.txq.size() - b; }
+
+TEST(ZtsFeed, NtpAnchorGoesQuietWhenFeederStopsAndResumesWhenFed) {
+  reset_sim();
+  Node anc(1, ROLE_ANCHOR); anc.host.src = SRC_NTP;
+  anc.ts.setSource(SRC_NTP); anc.ts.setIntervalMinutes(10); anc.ts.setMaxAgeMinutes(30);
+  int64_t off;
+  EXPECT_EQ(waves_over(anc, 60000), 0u);                            // never fed: silent even though the clock looks plausible
+  ASSERT_TRUE(anc.ts.setTimeMs(T0_MS + sim_ms, off));
+  EXPECT_EQ(waves_over(anc, 8000), 1u);                             // fed: announces
+  EXPECT_GE(waves_over(anc, 21 * 60000), 2u);                       // keeps going while the feed is fresh
+  waves_over(anc, 5 * 60000);                                       // feed is now > 30 min old
+  EXPECT_EQ(waves_over(anc, 40 * 60000), 0u);                       // stale: quiet
+  ASSERT_TRUE(anc.ts.setTimeMs(T0_MS + sim_ms, off));
+  EXPECT_GE(waves_over(anc, 8000), 1u);                             // refed: resumes
+}
+
+TEST(ZtsFeed, StaleAnchorListensLikeALostSource) {
+  reset_sim();
+  Node a(2, ROLE_RELAY), anc(1, ROLE_ANCHOR, 40000); anc.host.src = SRC_NTP;
+  anc.ts.setSource(SRC_NTP); anc.ts.setMaxAgeMinutes(30); anc.trust(a);
+  deliver(anc, make_packet(a, 1, a.host.pub, 1, 1, true_now_stamp() - 100));
+  EXPECT_TRUE(anc.ts.isSynced());                                   // not fed => treated as source lost => accepts ZTS
+}
+
+TEST(ZtsFeed, MaxAgeAppliesToManualButNotGpsOrRtc) {
+  reset_sim();
+  for (Source s : { SRC_MANUAL, SRC_GPS, SRC_RTC }) {
+    Node anc(1, ROLE_ANCHOR); anc.host.src = s; anc.ts.setSource(s); anc.ts.setMaxAgeMinutes(30);
+    size_t n = waves_over(anc, 8000);
+    if (s == SRC_MANUAL) EXPECT_EQ(n, 0u); else EXPECT_EQ(n, 1u);
+  }
+}
+
+TEST(ZtsFeed, MaxAgeZeroDisablesTheRule) {
+  reset_sim();
+  Node anc(1, ROLE_ANCHOR); anc.host.src = SRC_NTP; anc.ts.setSource(SRC_NTP);
+  EXPECT_EQ(anc.ts.getMaxAgeMinutes(), 0u);
+  EXPECT_EQ(waves_over(anc, 8000), 1u);
+}
+
+TEST(ZtsFeed, WaveCarriesNtpLabel) {
+  reset_sim();
+  Node anc(1, ROLE_ANCHOR); anc.host.src = SRC_NTP; anc.ts.setSource(SRC_NTP);
+  run(anc, 8000);
+  Wire w; ASSERT_TRUE(decode(anc.host.txq[0].data(), BODY_LEN, w));
+  EXPECT_EQ(w.flags, SRC_NTP);
+}
+
+TEST(ZtsFeed, MaxAgeAndNtpSourcePersistAndLegacyStateStillLoads) {
+  reset_sim();
+  Node n(1, ROLE_ANCHOR);
+  n.ts.setSource(SRC_NTP); n.ts.setMaxAgeMinutes(45); n.ts.setIntervalMinutes(20);
+  TimeSync t2(n.host); t2.begin();
+  EXPECT_EQ(t2.getSource(), SRC_NTP); EXPECT_EQ(t2.getMaxAgeMinutes(), 45u); EXPECT_EQ(t2.getIntervalMinutes(), 20u);
+  // an old "ZTS1" blob (no max_age field) from the first release must still load, with the rule off
+  FakeHost old(1); memcpy(old.store, n.host.store, n.host.store_len - 2); old.store_len = n.host.store_len - 2;
+  memcpy(old.store, "ZTS1", 4);
+  TimeSync t3(old); t3.begin();
+  EXPECT_EQ(t3.getRole(), ROLE_ANCHOR); EXPECT_EQ(t3.getSource(), SRC_NTP); EXPECT_EQ(t3.getMaxAgeMinutes(), 0u);
+  // out-of-range max_age in a stored blob is ignored
+  n.host.store[n.host.store_len - 2] = 0xFF; n.host.store[n.host.store_len - 1] = 0xFF;
+  TimeSync t4(n.host); t4.begin(); EXPECT_EQ(t4.getMaxAgeMinutes(), 0u);
+}
+
+TEST(ZtsFeed, StatusShowsFeedAge) {
+  reset_sim();
+  Node anc(1, ROLE_ANCHOR); anc.ts.setSource(SRC_NTP); anc.ts.setMaxAgeMinutes(30);
+  char s[200]; anc.ts.formatStatus(s, sizeof(s));
+  EXPECT_NE(strstr(s, "not-fed/30m"), (char*)NULL);
+  int64_t off; anc.ts.setTimeMs(T0_MS + sim_ms, off); sim_ms += 5000;
+  anc.ts.formatStatus(s, sizeof(s));
+  EXPECT_NE(strstr(s, "fed=5s/30m"), (char*)NULL);
+}
