@@ -32,7 +32,8 @@ jobs:
       - id: list
         shell: bash
         run: |
-          T=$(grep -rhoE '^\[env:[^]]*_room_server_observer_mqtt_?\]' platformio.ini variants/*/platformio.ini \
+          # names ending 'mqtt_' (TLora V2.1) are too big to build; upstream skips them too
+          T=$(grep -rhoE '^\[env:[^]]*_room_server_observer_mqtt\]' platformio.ini variants/*/platformio.ini \
               | sed -E 's/^\[env:(.*)\]$/\1/' | sort -u | jq -Rcs 'split("\n") | map(select(length > 0))')
           echo "targets=$T" >> "$GITHUB_OUTPUT"
 

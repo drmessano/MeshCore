@@ -13,6 +13,9 @@ Nibble Screen Connect and Nibble Zero Connect.
 The observer needs WiFi, so nRF52, RP2040 and STM32 boards cannot run it. The single-core
 ESP32-C3 and C6 boards (Xiao C3, LilyGo TLora C6, M5Stack Unit C6L) are not built either: the
 bridge and updater use both cores. Those boards can use the standard room server with timesync.
+LilyGo TLora V2.1 is left out because the firmware does not fit its flash. ThinkNode M9 has no SNMP.
+On ThinkNode M2 and M5 and the Nibble and Meshadventurer boards the partition layout differs from
+the standard firmware, so first install must be the `-merged.bin` over USB.
 
 ## Install
 
