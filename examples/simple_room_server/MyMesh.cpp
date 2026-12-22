@@ -1576,6 +1576,7 @@ void MyMesh::loop() {
   // bridge.loop() is now handled by FreeRTOS task on Core 0 - no need to call it here
 #endif
 #ifdef WITH_MQTT_BRIDGE
+  if (bridge) bridge->setGpsClock(timesync_node.hasGps());
   timesync_node.setNtpSynced(bridge && bridge->isTimeSynced());
 #endif
   if (timesync_node.advertDue(*getRNG())) {

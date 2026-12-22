@@ -279,6 +279,7 @@ private:
   WiFiUDP _ntp_udp;
   unsigned long _last_ntp_sync;
   bool _ntp_synced;
+  volatile bool _gps_clock = false;             // GPS has the clock: NTP must not move it
   volatile bool _ntp_answered = false;          // a server replied at least once
   volatile unsigned long _ntp_answered_ms = 0;  // millis() of the latest reply
   bool _ntp_sync_pending;  // Flag to trigger NTP sync from loop() instead of event handler
@@ -818,6 +819,7 @@ public:
   bool isReady() const;
   /** True while an NTP server has answered within the last 3 hours (the clock is good
    *  enough to be a timesync source). The RTC fallback in syncTimeWithNTP() does not count. */
+  void setGpsClock(bool gps) { _gps_clock = gps; }
   bool isTimeSynced() const { return _ntp_answered && millis() - _ntp_answered_ms < 3UL * 3600UL * 1000UL; }
   /** True only after a CLEAN cooperative stop — end() received the MQTT task's
    *  acknowledgment within the timeout. A timed-out/forced stop returns false so

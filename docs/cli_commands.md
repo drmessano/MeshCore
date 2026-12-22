@@ -1348,7 +1348,7 @@ See [Time Sync](./timesync.md) for how it works and how to set it up.
 **Parameters:**
 - `epoch_seconds`: Unix epoch time
 
-**Note:** The node acts as a stratum 1 source for one hour after each use.
+**Note:** The node acts as a stratum 1 source for one hour after each use. Refused while GPS or NTP has the clock.
 
 ---
 

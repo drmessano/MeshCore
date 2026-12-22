@@ -5251,6 +5251,12 @@ bool MQTTBridge::syncTimeWithNTP(bool force, bool primary_only, int attempts_per
     // time. Everything downstream reads time(nullptr) — the stale-token test below, and
     // the iat of every JWT minted from here on — so once _ntp_synced is true that call
     // has to already return the epoch we accepted.
+    // GPS ranks above NTP: keep its time (the server's reply still counts as NTP being there)
+    if (_gps_clock && _rtc) {
+      const uint32_t gps_time = _rtc->getCurrentTime();
+      if (gps_time >= kMinValidEpoch) epochTime = gps_time;
+    }
+
     struct timeval accepted;
     accepted.tv_sec = (time_t)epochTime;
     accepted.tv_usec = 0;

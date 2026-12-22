@@ -1879,6 +1879,7 @@ void MyMesh::loop() {
 #endif
 
 #ifdef WITH_MQTT_BRIDGE
+  if (bridge) bridge->setGpsClock(timesync_node.hasGps());
   timesync_node.setNtpSynced(bridge && bridge->isTimeSynced());
 #endif
   if (timesync_node.advertDue(*getRNG())) {

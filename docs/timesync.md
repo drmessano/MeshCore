@@ -16,6 +16,8 @@ Stratum is the number of hops from the real time source. It must be below 8 for 
 
 **Nobody is trusted until you say so**, so a freshly flashed node changes nothing about its clock from the mesh.
 
+A node with more than one of its own uses the best one: **GPS, then NTP, then `set timesync.time`**. While GPS has the clock, NTP does not move it and `set timesync.time` is refused. While NTP has it, `set timesync.time` is refused too. GPS keeps the clock for an hour after its last good fix.
+
 ## Setup
 
 Commands are entered over the USB serial console or as admin over the mesh.
@@ -58,7 +60,7 @@ Adj: 3
 |---|---|
 | `1` | The node has its own source (GPS, NTP or a set time) |
 | `2` or higher | It heard a trusted source in the last 3 hours, this many steps from real time |
-| `-` | Freewheeling: nothing trusted heard in 3 hours, or nothing since reboot |
+| `freewheeling` | Nothing trusted heard in 3 hours, or nothing since reboot |
 
 The other lines:
 
