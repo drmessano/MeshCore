@@ -711,6 +711,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reading-the-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#when-the-clock-changes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -815,6 +826,17 @@
     <span class="md-ellipsis">
       
         Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the status
       
     </span>
   </a>
@@ -946,12 +968,46 @@
 <li>On each <strong>listener</strong>, set the same trust entry. Leave relaying off.</li>
 </ol>
 <p>A node only takes time from a trusted node it hears <strong>directly</strong> (zero-hop). Relays carry it further.</p>
-<p>Check the result with <code>timesync</code>:</p>
-<pre><code>TimeSync: on, relay: off, own clock: none, trust: 1
-Stratum: 1, interval: 60m
-Last: a1b2c3d4 +12s, 340s ago
-</code></pre>
+<p>Check the result with <code>timesync</code> (see <a href="#reading-the-status">Reading the status</a>).</p>
 <p>The first update arrives with the source's next zero-hop advert. Run <code>advert.zerohop</code> on the source to avoid waiting.</p>
+<h2 id="reading-the-status">Reading the status</h2>
+<p>Run <code>timesync</code> over USB, or as admin over the mesh, to see whether a relay or listener is following a time source or freewheeling:</p>
+<pre><code>TimeSync: on, relay: on, own clock: none, trust: 1
+Stratum: 2, interval: 60m
+Last: A1B2C3D4 +12s, 340s ago
+Adj: 3
+</code></pre>
+<p><code>Stratum</code> is the line to read:</p>
+<table>
+<thead>
+<tr>
+<th>Stratum</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>The node has its own source (GPS, NTP or a set time)</td>
+</tr>
+<tr>
+<td><code>2</code> or higher</td>
+<td>It heard a trusted source in the last 3 hours, this many steps from real time</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Freewheeling: nothing trusted heard in 3 hours, or nothing since reboot</td>
+</tr>
+</tbody>
+</table>
+<p>The other lines:</p>
+<ul>
+<li><code>own clock</code> is <code>gps</code>, <code>ntp</code> or <code>feed</code> (set with <code>set timesync.time</code>) on a source, otherwise <code>none</code>.</li>
+<li><code>Last</code> shows which node last moved the clock (the start of its public key), by how much, and how long ago.</li>
+<li><code>Adj</code> counts how many times the clock has been moved since reboot.</li>
+</ul>
+<p><code>Last</code> and <code>Adj</code> only count actual changes. A synced node whose clock is already within 2 seconds can show <code>Last: -none-</code>, so go by <code>Stratum</code>. The status does not say how long ago the source was last heard, only that it was within 3 hours.</p>
+<p>Companion radios do not take part in time sync, so they show nothing about it. From a companion, log in to a relay as admin and run <code>timesync</code>.</p>
 <h2 id="when-the-clock-changes">When the clock changes</h2>
 <p>A trusted neighbour's advert is used when all of these hold:</p>
 <ul>
