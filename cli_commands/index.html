@@ -4660,7 +4660,7 @@ region save
 <p><strong>Usage:</strong> <code>set timesync.time &lt;epoch_seconds&gt;</code></p>
 <p><strong>Parameters:</strong>
 - <code>epoch_seconds</code>: Unix epoch time</p>
-<p><strong>Note:</strong> The node acts as a stratum 1 source for one hour after each use.</p>
+<p><strong>Note:</strong> The node acts as a stratum 1 source for one hour after each use. Refused while GPS or NTP has the clock.</p>
 <hr />
 <h4 id="get-time-from-ntp-esp32-room-server">Get time from NTP (ESP32 room server)</h4>
 <p><strong>Usage:</strong>

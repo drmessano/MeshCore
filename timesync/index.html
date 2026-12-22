@@ -1077,6 +1077,7 @@
 </table>
 <p>Stratum is the number of hops from the real time source. It must be below 8 for a node to accept it.</p>
 <p><strong>Nobody is trusted until you say so</strong>, so a freshly flashed node changes nothing about its clock from the mesh.</p>
+<p>A node with more than one of its own uses the best one: <strong>GPS, then NTP, then <code>set timesync.time</code></strong>. While GPS has the clock, the room server leaves NTP off and <code>set timesync.time</code> is refused. While NTP has it, <code>set timesync.time</code> is refused too. GPS keeps the clock for an hour after its last good fix.</p>
 <h2 id="setup">Setup</h2>
 <p>Commands are entered over the USB serial console or as admin over the mesh.</p>
 <ol>
@@ -1117,8 +1118,8 @@ Adj: 3
 <td>It heard a trusted source in the last 3 hours, this many steps from real time</td>
 </tr>
 <tr>
-<td><code>-</code></td>
-<td>Freewheeling: nothing trusted heard in 3 hours, or nothing since reboot</td>
+<td><code>freewheeling</code></td>
+<td>Nothing trusted heard in 3 hours, or nothing since reboot</td>
 </tr>
 </tbody>
 </table>
