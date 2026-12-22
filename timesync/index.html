@@ -774,6 +774,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Feeding a source from a computer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nmea-over-serial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NMEA over serial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-an-ntp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From an NTP server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fine-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fine tuning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keeping-it-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping it running
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -906,6 +956,56 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Feeding a source from a computer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nmea-over-serial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NMEA over serial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-an-ntp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From an NTP server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fine-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fine tuning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keeping-it-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping it running
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1057,12 +1157,90 @@ Last reply: 340s ago
 <h2 id="ntp-observer-firmware">NTP (observer firmware)</h2>
 <p>The <a href="https://github.com/drmessano/MeshCore/tree/observer-timesync">observer firmware</a> is a stratum 1 source while an NTP server has answered in the last 3 hours. Set up its Wi-Fi and it needs no GPS and no manual time.</p>
 <h2 id="feeding-a-source-from-a-computer">Feeding a source from a computer</h2>
-<p>A node without GPS or NTP can be fed over USB from an NTP server or a serial clock, using <code>tools/timesync_feed.py</code> from the <a href="https://github.com/drmessano/meshcore-timesync">meshcore-timesync</a> library:</p>
-<pre><code class="language-sh">pip install pyserial
-tools/timesync_feed.py --node /dev/cu.usbserial-0001 --ntp pool.ntp.org
-tools/timesync_feed.py --node /dev/cu.usbserial-0001 --clock-port /dev/cu.usbserial-FTDI --clock-baud 9600
+<p>A node without GPS or NTP can be fed over USB by a computer that reads the time from <strong>NMEA over serial</strong> (a GPS receiver or a clock) or from an NTP server. The computer runs <code>tools/timesync_feed.py</code> from the <a href="https://github.com/drmessano/meshcore-timesync">meshcore-timesync</a> library, which sends <code>set timesync.time</code> to the node. The node is then a stratum 1 source.</p>
+<pre><code class="language-sh">git clone https://github.com/drmessano/meshcore-timesync
+cd meshcore-timesync
+pip install pyserial
 </code></pre>
-<p>It sends the time every 15 minutes. The node stops acting as a source an hour after the last one. The serial clock format is NMEA RMC by default.</p>
+<p>It needs Python 3.8 or later.</p>
+<h3 id="nmea-over-serial">NMEA over serial</h3>
+<p>You need two serial ports: one for the node and one for the time device. Use a USB adapter that matches the device's signal level, RS-232 or TTL.</p>
+<p>First check what the tool reads, without touching a node:</p>
+<pre><code class="language-sh">tools/timesync_feed.py --clock-port /dev/ttyUSB1 --clock-baud 9600 --dry-run --once
+</code></pre>
+<p>Then feed the node:</p>
+<pre><code class="language-sh">tools/timesync_feed.py --node /dev/ttyUSB0 --clock-port /dev/ttyUSB1 --clock-baud 9600
+</code></pre>
+<p>Port names depend on the computer, for example <code>/dev/ttyUSB0</code> on Linux, <code>/dev/cu.usbserial-0001</code> on macOS or <code>COM3</code> on Windows. The port is opened as 8N1, and <code>--clock-baud</code> defaults to 9600.</p>
+<table>
+<thead>
+<tr>
+<th><code>--format</code></th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rmc</code> (default)</td>
+<td>NMEA RMC, only while its status is <code>A</code> (receiver locked)</td>
+</tr>
+<tr>
+<td><code>zda</code></td>
+<td>NMEA ZDA. It has no lock flag, so a device that lost its reference is still believed</td>
+</tr>
+<tr>
+<td><code>nmea</code></td>
+<td>Either of the two</td>
+</tr>
+<tr>
+<td><code>strptime</code></td>
+<td>Another text format, given with <code>--strptime-format</code>, in UTC</td>
+</tr>
+</tbody>
+</table>
+<p>Prefer RMC if the device can send it. Lines with a bad NMEA checksum are ignored.</p>
+<h3 id="from-an-ntp-server">From an NTP server</h3>
+<pre><code class="language-sh">tools/timesync_feed.py --node /dev/ttyUSB0 --ntp pool.ntp.org
+</code></pre>
+<h3 id="fine-tuning">Fine tuning</h3>
+<p>A serial line starts some time after the second it states, often a few hundred milliseconds. To measure that delay against an NTP server:</p>
+<pre><code class="language-sh">tools/timesync_feed.py --clock-port /dev/ttyUSB1 --calibrate-ntp pool.ntp.org
+</code></pre>
+<p>It prints the <code>--line-offset-ms</code> value to add from then on. The node counts whole seconds, so this matters only when the delay is large.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--interval</code></td>
+<td>Seconds between updates: 900 by default, under 3600</td>
+</tr>
+<tr>
+<td><code>--line-offset-ms</code></td>
+<td>Delay of the serial line after the time it states</td>
+</tr>
+<tr>
+<td><code>--mark</code></td>
+<td>Which byte of the line marks the time: <code>first</code> (default) or <code>last</code></td>
+</tr>
+<tr>
+<td><code>--latency-ms</code></td>
+<td>Delay between sending the command and the node applying it</td>
+</tr>
+<tr>
+<td><code>--once</code></td>
+<td>Set the time once and exit</td>
+</tr>
+</tbody>
+</table>
+<p><code>--help</code> lists them all.</p>
+<h3 id="keeping-it-running">Keeping it running</h3>
+<p>The tool runs until stopped and logs each update. A failed update is logged and tried again at the next interval. If a USB adapter is unplugged, restart the tool. The node stops acting as a source an hour after the last update.</p>
+<p>One copy feeds one node. Only one program can read a serial time device, so feed other nodes from NTP, or let them follow the first node over LoRa.</p>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>A compromised relay can feed any time to the nodes that trust it. There is no second-source confirmation.</li>
