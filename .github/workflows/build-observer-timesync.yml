@@ -1,6 +1,6 @@
 name: Build Observer + Timesync (OTA)
 
-# Builds the room server observer with timesync and publishes it to the 'ota' branch,
+# Builds every room server observer with timesync and publishes them to the 'ota' branch,
 # which GitHub Pages serves to the device's 'ota update' command.
 
 on:
@@ -19,13 +19,31 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TARGET: Heltec_Wireless_Tracker_room_server_observer_mqtt
   FIRMWARE_VERSION: v1.19.0
   OTA_URL: https://drmessano.github.io/MeshCore
 
 jobs:
-  build:
+  list:
     runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.list.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        shell: bash
+        run: |
+          T=$(grep -rhoE '^\[env:[^]]*_room_server_observer_mqtt_?\]' platformio.ini variants/*/platformio.ini \
+              | sed -E 's/^\[env:(.*)\]$/\1/' | sort -u | jq -Rcs 'split("\n") | map(select(length > 0))')
+          echo "targets=$T" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: list
+    name: ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.list.outputs.targets) }}
     steps:
       - name: Clone Repo
         uses: actions/checkout@v4
@@ -35,6 +53,8 @@ jobs:
 
       - name: Build
         shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
         run: |
           export FIRMWARE_BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
           # every channel points at this fork, so 'ota branch' cannot pull other firmware
@@ -46,20 +66,13 @@ jobs:
 
           # build.sh can exit 0 after a failed compile, so check for the files themselves
           if ! ls out/"$TARGET"-*-merged.bin >/dev/null 2>&1 || [ ! -s "out/$TARGET.partsig" ]; then
-            grep -E 'error:|Error [0-9]|undefined reference|overflowed|region .* will not fit' build.log \
-              | head -9 | while IFS= read -r line; do echo "::error::${line}"; done
+            grep -E 'error:|Error [0-9]|undefined reference|overflowed|will not fit|greater than maximum' build.log \
+              | head -8 | while IFS= read -r line; do echo "::error::${line}"; done
             echo "::error::no firmware was produced for $TARGET"
             exit 1
           fi
 
-      - name: Write manifest
-        shell: bash
-        run: |
           APP=$(cd out && ls "$TARGET"-*.bin | grep -v -- '-merged\.bin$')
-          MERGED=$(cd out && ls "$TARGET"-*-merged.bin)
-          mkdir site
-          cp "out/$APP" "out/$MERGED" site/
-          touch site/.nojekyll
           jq -n \
             --arg file "$OTA_URL/$APP" \
             --arg version "$FIRMWARE_VERSION.$GITHUB_RUN_NUMBER" \
@@ -68,15 +81,54 @@ jobs:
             --argjson build "$GITHUB_RUN_NUMBER" \
             --arg partSig "$(tr -d '\n' < "out/$TARGET.partsig")" \
             '{file:$file, version:$version, baseVersion:$base, hash:$hash, build:$build, partSig:$partSig}' \
-            > "site/$TARGET.json"
-          cat "site/$TARGET.json"
-          printf '# Observer + timesync firmware\n\nUSB (first install): `%s`\n' "$MERGED" > site/README.md
+            > "out/$TARGET.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: |
+            out/*.bin
+            out/*.json
+
+  publish:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: new
 
       - name: Publish to the ota branch
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # start from what is published, so a board that failed this time keeps its last build
+          git clone -q --depth 1 --branch ota "$REPO" site || mkdir site
+          rm -rf site/.git
+          count=0
+          for dir in new/*/; do
+            target=$(basename "$dir")
+            rm -f "site/$target"-v*.bin "site/$target.json"
+            cp "$dir"* site/
+            count=$((count + 1))
+          done
+          [ "$count" -gt 0 ] || { echo "::error::nothing was built"; exit 1; }
+          touch site/.nojekyll
+          {
+            echo '# Observer + timesync firmware'
+            echo
+            echo 'First install: flash the `-merged.bin` for your board over USB at 0x0.'
+            echo
+            echo '| Board build | First install (USB) | Web upload |'
+            echo '|---|---|---|'
+            for f in site/*-merged.bin; do
+              m=$(basename "$f"); a="${m%-merged.bin}.bin"; t="${m%-v[0-9]*}"
+              echo "| $t | [merged]($m) | [app]($a) |"
+            done
+          } > site/README.md
           cd site
           git init -q -b ota
           git config user.name "github-actions[bot]"
@@ -84,4 +136,4 @@ jobs:
           git add -A
           git commit -qm "Observer timesync build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::8})"
           # one commit only: old binaries are not kept in history
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ota
+          git push -qf "$REPO" ota
