@@ -22,7 +22,7 @@ the standard firmware, so first install must be the `-merged.bin` over USB.
 1. First time: flash your board's `-merged.bin` from the [`ota` branch](https://github.com/drmessano/MeshCore/tree/ota)
    over USB at address 0x0. This can erase settings, so note them first.
 2. Set up WiFi and MQTT as in [MQTT_IMPLEMENTATION.md](MQTT_IMPLEMENTATION.md). Change the default passwords.
-3. Set up trust and relaying as described in [docs/timesync.md](docs/timesync.md).
+3. Set up trust and relaying as described in [docs/timesync.md](https://drmessano.github.io/MeshCore/docs/timesync/).
 
 ## Updates
 
