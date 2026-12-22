@@ -1044,7 +1044,7 @@ Adj: 3
 <h2 id="commands">Commands</h2>
 <p>See <a href="../cli_commands/#time-sync">Time Sync in CLI Commands</a>.</p>
 <h2 id="ntp-room-server">NTP (room server)</h2>
-<p>The room server firmware on ESP32 boards can get its time from an NTP server, and is then a stratum 1 source. nRF52 and other boards without Wi-Fi can't.</p>
+<p>The room server firmware on ESP32 boards can get its time from an NTP server, and is then a stratum 1 source. nRF52 and other boards without Wi-Fi can't. It needs room server firmware <code>v1.19.0.ts2</code> or later, from the <a href="https://drmessano.github.io/MeshCore/">web flasher</a> or this fork's <a href="https://github.com/drmessano/MeshCore/releases">releases</a>. Only IPv4 is used.</p>
 <pre><code>set wifi.ssid &lt;network name&gt;
 set wifi.pwd &lt;password&gt;
 </code></pre>
