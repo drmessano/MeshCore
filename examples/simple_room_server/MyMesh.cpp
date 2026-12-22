@@ -643,6 +643,10 @@ MyMesh::MyMesh(mesh::MainBoard &board, mesh::Radio &radio, mesh::MillisecondCloc
     : mesh::Mesh(radio, ms, rng, rtc, *new StaticPoolPacketManager(32), tables),
       region_map(key_store), temp_map(key_store),
       _cli(board, rtc, sensors, region_map, acl, &_prefs, this), timesync_node(sensors, rtc),
+#ifdef WITH_NTP_TIME
+      ntp_time(rtc),
+#endif
+     
       telemetry(MAX_PACKET_PAYLOAD - 4)
 {
   last_millis = 0;
@@ -708,6 +712,9 @@ void MyMesh::begin(FILESYSTEM *fs) {
   mesh::Mesh::begin();
   _fs = fs;
   timesync_node.begin(_fs);
+#ifdef WITH_NTP_TIME
+  ntp_time.begin(_fs);
+#endif
   // load persisted prefs
   _cli.loadPrefs(_fs);
 
@@ -952,6 +959,11 @@ void MyMesh::handleCommand(uint32_t sender_timestamp, char *command, char *reply
     command += 3;
   }
 
+#ifdef WITH_NTP_TIME
+  if (ntp_time.handleCommand(command, reply)) return;
+  if (memcmp(command, "start ota", 9) == 0) ntp_time.suspend();   // OTA needs the Wi-Fi
+#endif
+
   // handle ACL related commands
   if (memcmp(command, "setperm ", 8) == 0) {   // format:  setperm {pubkey-hex} {permissions-int8}
     char* hex = &command[8];
@@ -1008,6 +1020,11 @@ bool MyMesh::saveFilter(ClientInfo* client) {
 
 void MyMesh::loop() {
   mesh::Mesh::loop();
+
+#ifdef WITH_NTP_TIME
+  ntp_time.loop();
+  timesync_node.setNtpSynced(ntp_time.isSynced());
+#endif
 
   if (timesync_node.advertDue(*getRNG())) {
     mesh::Packet* advert = createSelfAdvert();

@@ -1258,6 +1258,17 @@ See [Time Sync](./timesync.md) for how it works and how to set it up.
 
 ---
 
+#### Get time from NTP (ESP32 room server)
+**Usage:**
+- `ntp`
+- `set wifi.ssid <name>`
+- `set wifi.pwd <password>`
+- `set ntp.server <name>`
+
+**Note:** Wi-Fi is used only to sync, once an hour. `set wifi.ssid none` turns it off. The default server is `pool.ntp.org`. See [Time Sync](./timesync.md#ntp-room-server).
+
+---
+
 ### Sensors (When sensor support is compiled in)
 
 #### View the list of sensors on this node

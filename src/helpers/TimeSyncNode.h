@@ -9,8 +9,10 @@ class TimeSyncNode {
   timesync::FSTimeSync _sync;
   SensorManager& _sensors;
   mesh::RTCClock& _rtc;
+  bool _ntp_synced = false;
 
   timesync::ClockSource ownClock() {
+    if (_ntp_synced) return timesync::CLOCK_NTP;
     LocationProvider* gps = _sensors.getLocationProvider();
     return (gps && gps->isValid() && !gps->waitingTimeSync()) ? timesync::CLOCK_GPS : timesync::CLOCK_NONE;
   }
@@ -19,6 +21,8 @@ public:
   TimeSyncNode(SensorManager& sensors, mesh::RTCClock& rtc) : _sensors(sensors), _rtc(rtc) { }
 
   void begin(FILESYSTEM* fs) { _sync.begin(fs); }
+  // for firmware with its own NTP client
+  void setNtpSynced(bool synced) { _ntp_synced = synced; }
   uint16_t feat1() { return _sync.advertFeat1(ownClock(), millis()); }
 
   void onAdvert(const mesh::Packet* packet, const mesh::Identity& id, uint32_t timestamp,

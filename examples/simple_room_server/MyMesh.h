@@ -27,6 +27,12 @@
 #include <RTClib.h>
 #include <target.h>
 
+// NTP time source over Wi-Fi (not where Wi-Fi is the mesh radio itself)
+#if defined(ESP32_PLATFORM) && !defined(DISABLE_WIFI_NTP)
+  #define WITH_NTP_TIME 1
+  #include <helpers/esp32/NtpTimeSource.h>
+#endif
+
 /* ------------------------------ Config -------------------------------- */
 
 #ifndef FIRMWARE_BUILD_DATE
@@ -103,6 +109,9 @@ class MyMesh : public mesh::Mesh, public CommonCLICallbacks {
   ReplyEchoGuard _reply_echo;
   CommonCLI _cli;
   TimeSyncNode timesync_node;
+#ifdef WITH_NTP_TIME
+  NtpTimeSource ntp_time;
+#endif
   unsigned long dirty_contacts_expiry;
   uint8_t reply_data[MAX_PACKET_PAYLOAD];
   unsigned long next_push;
