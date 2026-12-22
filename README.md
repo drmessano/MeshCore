@@ -24,7 +24,7 @@ MeshCore provides the ability to create wireless mesh networks, similar to Mesht
 * Decentralized & Resilient – No central server or internet required; the network is self-healing.
 * Low Power Consumption – Ideal for battery-powered or solar-powered devices.
 * Simple to Deploy – Pre-built example applications make it easy to get started.
-* Time Sync – Repeaters, room servers and sensors keep their clocks right from trusted neighbours over LoRa. See [Time Sync](https://drmessano.github.io/MeshCore/docs/timesync/).
+* Time Sync – Repeaters, room servers and sensors keep their clocks right from trusted neighbours over LoRa. ESP32 room servers can also get the time from NTP. See [Time Sync](https://drmessano.github.io/MeshCore/docs/timesync/).
 
 ## 🎯 What Can You Use MeshCore For?
 

@@ -90,7 +90,7 @@ See [Time Sync in CLI Commands](./cli_commands.md#time-sync).
 
 ## NTP (room server)
 
-The room server firmware on ESP32 boards can get its time from an NTP server, and is then a stratum 1 source. nRF52 and other boards without Wi-Fi can't.
+The room server firmware on ESP32 boards can get its time from an NTP server, and is then a stratum 1 source. nRF52 and other boards without Wi-Fi can't. It needs room server firmware `v1.19.0.ts2` or later, from the [web flasher](https://drmessano.github.io/MeshCore/) or this fork's [releases](https://github.com/drmessano/MeshCore/releases). Only IPv4 is used.
 
 ```
 set wifi.ssid <network name>
