@@ -8,7 +8,7 @@ Companion radios do not take part.
 
 | Role | What it needs | Passes time on |
 |---|---|---|
-| **Source** | A GPS fix, an NTP server ([observer firmware](#ntp-observer-firmware) only), or `set timesync.time` | Yes, at stratum 1 |
+| **Source** | A GPS fix, an NTP server ([ESP32 room server](#ntp-room-server) or [observer firmware](#ntp-observer-firmware)), or `set timesync.time` | Yes, at stratum 1 |
 | **Relay** | A trust list and `set timesync.relay on` | While it has heard a trusted source in the last 3 hours, at its source's stratum + 1 |
 | **Listener** | A trust list (the default role) | No |
 
@@ -87,6 +87,26 @@ A node that passes time on sends a zero-hop advert a few seconds after first hea
 ## Commands
 
 See [Time Sync in CLI Commands](./cli_commands.md#time-sync).
+
+## NTP (room server)
+
+The room server firmware on ESP32 boards can get its time from an NTP server, and is then a stratum 1 source. nRF52 and other boards without Wi-Fi can't. It needs room server firmware `v1.19.0.ts2` or later, from the [web flasher](https://drmessano.github.io/MeshCore/) or this fork's [releases](https://github.com/drmessano/MeshCore/releases). Only IPv4 is used.
+
+```
+set wifi.ssid <network name>
+set wifi.pwd <password>
+```
+
+That is all it needs. Wi-Fi comes on for a few seconds once an hour and is otherwise off. Check it with `ntp`:
+
+```
+Wi-Fi: mynetwork, server: pool.ntp.org
+Last reply: 340s ago
+```
+
+`timesync` then shows `own clock: ntp`. To use another server, `set ntp.server <name>`. To turn NTP off, `set wifi.ssid none`.
+
+`start ota` takes over the Wi-Fi, so NTP stops until the next reboot.
 
 ## NTP (observer firmware)
 

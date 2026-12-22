@@ -87,20 +87,7 @@ This document provides an overview of CLI commands that can be sent to MeshCore 
 
 ### Start an Over-The-Air (OTA) firmware update
 **Usage:**
-- `start ota`: serves the ElegantOTA web upload page on the selected Ethernet or Wi-Fi IP when connected, otherwise raises the `MeshCore-OTA` Wi-Fi hotspot. The manual-OTA session stops after 15 minutes unless an upload is in progress.
-- `start ota ap`: always raises the `MeshCore-OTA` Wi-Fi hotspot, even when joined to a network. Use this when the network applies client isolation and the station IP isn't reachable.
-- `stop ota`: stops an idle manual-OTA web server, releases port 80, and re-enables automatic network switching. It refuses while a firmware upload is in progress.
-
-### Online firmware update (observer builds)
-
-- `ota check`: starts a background manifest check and returns immediately; read again in a few seconds for the cached result and its age. Results (including errors) refresh on a read after 60 seconds. Does not flash or stop the bridge. `ota update` refuses while a check runs; retry after it finishes.
-- `ota update`: downloads and flashes the newer build, then reboots. Refuses builds that change the partition table (flash those by cable).
-- `ota branch`: shows the selected channel, the channel this build came from, and the manifest URL.
-- `ota branch prod` (alias `stable`) / `ota branch beta` (alias `dev`): pull future updates from that channel. The choice is saved; run `ota update` to switch.
-- `ota branch poll`: select the polling channel on supported repeater builds.
-- `ota branch default`: follow the channel this build came from.
-
-See [MQTT_IMPLEMENTATION.md](../MQTT_IMPLEMENTATION.md#firmware-updates-ota) for replies and channel-switch rules.
+- `start ota`
 
 ---
 
@@ -131,7 +118,9 @@ See [MQTT_IMPLEMENTATION.md](../MQTT_IMPLEMENTATION.md#firmware-updates-ota) for
 - `neighbor.remove <pubkey_prefix>`
 
 **Parameters:** 
-- `pubkey_prefix`: The public key of the node to remove from the neighbors list
+- `pubkey_prefix`: The public key of the node to remove from the neighbors list. This can be a short prefix or the full key. All neighbors matching the provided prefix will be removed.
+
+**Note:** You can remove all neighbors by sending a space character as the prefix. The space indicates an empty prefix, which matches all existing neighbors.
 
 ---
 
@@ -139,21 +128,6 @@ See [MQTT_IMPLEMENTATION.md](../MQTT_IMPLEMENTATION.md#firmware-updates-ota) for
 
 **Usage:** 
 - `discover.neighbors`
-
----
-
-### Discover neighbor scopes (MQTT observer, PSRAM only)
-
-Refreshes the zero-hop neighbor table, then queries each neighbor for its region
-scopes and publishes the assembled table to the MQTT `neighbors` topic once.
-
-**Usage:**
-- `discover.scopes`
-
-**Note:** Requires an MQTT observer build with the neighbors feature compiled in
-(all PSRAM boards, plus non-PSRAM boards built with `MQTT_NEIGHBORS_WITHOUT_PSRAM`).
-Elsewhere it replies `Err - neighbors not enabled in this build`. If a
-`discover.neighbors` refresh is already in flight, the scope pass is queued behind it.
 
 ---
 
@@ -367,27 +341,6 @@ Refer to the node's manual for the correct settings to use.
 - On Station G3, remove the PA PL1 jumper to allow software control. `on` selects PA PL1 high/short and `off` selects PA PL1 low/open. The PA PL2 hardware jumper determines whether this switches between power levels 1/3 or 2/4.
 - Select an operating level and SX1262 transmit power that comply with local RF limits and the Station G3 power-supply requirements.
 - The setting is saved immediately, but on Station G3 the level is applied to the hardware at the start of the next transmit, so that the PA supply rail is never re-targeted while the PA is being driven. `get` reports the configured state, which may lead the hardware until the node next transmits.
-
----
-
-#### View the fan state, or change how it is driven, on supported boards
-**Usage:**
-- `get fan`
-- `set fan <mode>`
-- `set fan.lo <celsius>`
-- `set fan.hi <celsius>`
-
-**Parameters:**
-- `mode`: `on`|`off`|`auto`
-- `celsius`: `fan.lo` is 0-100 and must be below `fan.hi`; `fan.hi` is at most 120 and must be above `fan.lo`
-
-**Default:** `auto`, with `fan.lo` 45 and `fan.hi` 60
-
-**Notes:**
-- Currently the T-Beam 1W, the only board with a fan under software control.
-- `get fan` reports the mode, the measured temperature, whether the fan is running, and the remaining cooldown, e.g. `auto 52.4C fan=on cd=18s`. The temperature reads `n/a` when the NTC value is implausible.
-- In `auto` the fan starts at `fan.hi` and stops at `fan.lo`; the gap between them is what keeps it from chattering around one threshold.
-- `fan.lo` and `fan.hi` are set-only: `get fan` reports the mode and current state, not the thresholds.
 
 ---
 
@@ -738,51 +691,6 @@ Refer to the node's manual for the correct settings to use.
 
 ---
 
-#### View or change the radio watchdog interval
-**Usage:**
-- `get radio.watchdog`
-- `set radio.watchdog <minutes>`
-
-**Parameters:**
-- `minutes`: `0` to disable, or `1-120` minutes
-
-**Default:** `5`
-
-**Note:** On quiet meshes, increasing this can reduce false recoveries when no traffic is expected.
-
----
-
-#### View or change the display timeout
-**Usage:**
-- `get display.timeout`
-- `set display.timeout <seconds>`
-
-**Parameters:**
-- `seconds`: `0` to keep the display on permanently, or `1-3600` seconds of inactivity before it blanks
-
-**Default:** `60`
-
-**Note:** Observer builds with a display only. The change applies immediately and restarts the
-countdown. Tap the panel or press the USER button to wake or blank it by hand.
-
----
-
-#### Rotate the display 180 degrees
-**Usage:**
-- `get display.flip`
-- `set display.flip <state>`
-
-**Parameters:**
-- `state`: `0`/`off` (as built) or `1`/`on` (rotated 180 degrees)
-
-**Default:** `0`
-
-**Note:** Observer builds with a display only, for a board mounted the other way up. This is
-persisted config, so it survives a firmware update - a node that looks upside down after an
-update may simply still be carrying `display.flip 1`. The boot log reports the current state.
-
----
-
 #### Enable or disable Multi-Acks support
 **Usage:**
 - `get multi.acks`
@@ -982,8 +890,6 @@ adverts running, set an explicit value in the 60-240 range.
 **Parameters:**
 - `name`: Region name
 - `parent_name`: Parent region name (optional, defaults to wildcard)
-
-**Note:** In firmware **v1.15.0** and later, `region put` enables flooding for that region by default (you do not need a separate `region allowf <name>` after each `put`). On **v1.14.0** and earlier, new regions may still require `region allowf` for flooding—see [`region allowf`](#allow-a-region).
 
 ---
 
@@ -1352,6 +1258,17 @@ See [Time Sync](./timesync.md) for how it works and how to set it up.
 
 ---
 
+#### Get time from NTP (ESP32 room server)
+**Usage:**
+- `ntp`
+- `set wifi.ssid <name>`
+- `set wifi.pwd <password>`
+- `set ntp.server <name>`
+
+**Note:** Wi-Fi is used only to sync, once an hour. `set wifi.ssid none` turns it off. The default server is `pool.ntp.org`. See [Time Sync](./timesync.md#ntp-room-server).
+
+---
+
 ### Sensors (When sensor support is compiled in)
 
 #### View the list of sensors on this node
@@ -1412,203 +1329,11 @@ See [Time Sync](./timesync.md) for how it works and how to set it up.
 - `set bridge.source <source>`
 
 **Parameters:**
-- `source`:
+- `source`: 
   - `logRx`: bridges received packets
   - `logTx`: bridges transmitted packets
 
 **Default:** `logTx`
-
-> **Note:** For MQTT bridges, use `mqtt.rx` and `mqtt.tx` instead of `bridge.source`. These provide independent per-direction control and support both RX and TX simultaneously. `bridge.source` still works as a convenience alias for MQTT (setting `bridge.source rx` sets `mqtt.rx on` + `mqtt.tx off`, and vice versa), but `mqtt.rx`/`mqtt.tx` are preferred.
-
----
-
-#### View or change MQTT RX packet uplinking
-**Usage:**
-- `get mqtt.rx`
-- `set mqtt.rx <on|off>`
-
-**Parameters:**
-- `on`: uplink received (RX) packets to MQTT brokers
-- `off`: disable RX packet uplinking
-
-**Default:** `on`
-
----
-
-#### View or change MQTT TX packet uplinking
-**Usage:**
-- `get mqtt.tx`
-- `set mqtt.tx <on|off|advert>`
-
-**Parameters:**
-- `on`: uplink all transmitted (TX) packets to MQTT brokers
-- `advert`: uplink only this node's own advert packets (self-originated advertisements only — forwarded adverts from other nodes are filtered out)
-- `off`: disable TX packet uplinking
-
-**Default:** `advert`
-
-> **Note:** `mqtt.rx` and `mqtt.tx` take effect immediately — no restart required. Both can be enabled simultaneously.
-
----
-
-#### View or change MQTT advert signature filtering
-**Usage:**
-- `get mqtt.advert.verify`
-- `set mqtt.advert.verify <on|off>`
-
-**Parameters:**
-- `on`: verify the Ed25519 signature of each received advert and skip publishing any that fail (the same check the mesh applies before relaying)
-- `off`: publish received adverts as heard
-
-**Default:** `off`
-
-> **Note:** Adverts are uploaded before the mesh validates them, so a frame corrupted over the air that still passes the LoRa CRC is published with a mangled name or location. Leaving this off keeps that corruption visible to collectors; turning it on hides it from them. Dropped adverts are counted as `badsig=` in `get mqtt.stats`. Takes effect immediately.
-
----
-
-#### View or change periodic neighbors publishing (MQTT observer, PSRAM only)
-**Usage:**
-- `get mqtt.neighbors`
-- `set mqtt.neighbors <auto|on|off>`
-
-**Parameters:**
-- `auto`: run the periodic cycle only while a slot uses a preset whose broker asks for
-  neighbor data (`cascadiamesh`, `chimesh`, `comchan`, `meshat.se`, `meshmapper`,
-  `rflab`, `virginiamesh`) or is set with
-  `mqtt<N>.neighbors on`, and publish it only to those slots
-- `on`: periodically discover neighbor scopes and publish the neighbor table to every
-  connected slot's `neighbors` topic
-- `off`: disable periodic neighbors publishing
-
-**Default:** `auto`
-
-> **Note:** Requires a build with the neighbors feature compiled in (all PSRAM
-> boards, plus non-PSRAM boards built with `MQTT_NEIGHBORS_WITHOUT_PSRAM`);
-> elsewhere this replies `Err - neighbors not enabled in this build`. Non-PSRAM
-> builds publish at most 20 neighbours per pass to bound internal-DRAM use, and
-> set `truncated` with the true `total_neighbors` when the table is larger.
-> The setting is read live by the mesh
-> loop — no restart required; enabling it triggers a discovery on the next pass.
-> In `auto`, `get mqtt.neighbors` shows `auto (active)` or `auto (inactive)`.
-> While the periodic cycle runs, `get mqtt.status` gains a trailing
-> `nbr: <next>/<last>` field (time to next publish, and how the last publish went).
-> A manual `discover.scopes` publishes to every connected slot not set
-> `mqtt<N>.neighbors off`, in any mode. Per-slot overrides are described below.
->
-> Before `auto` existed the default was `off`. Nodes that never changed it upgrade to
-> `auto`; so do nodes set to `off` on that older firmware, because both were stored
-> as the same value. An `off` set on this firmware survives a rollback and
-> re-upgrade, unless a setting is changed while the older firmware runs.
-
----
-
-#### View or change neighbors for one MQTT slot (MQTT observer, PSRAM only)
-**Usage:**
-- `get mqtt<N>.neighbors`
-- `set mqtt<N>.neighbors <auto|on|off>`
-
-**Parameters:**
-- `N`: slot number, 1–6
-- `auto`: follow `mqtt.neighbors` — send when it is `on`, or when it is `auto` and this
-  slot's preset asks for neighbor data
-- `on`: send periodic snapshots to this slot (unless `mqtt.neighbors` is `off`)
-- `off`: never send neighbor snapshots to this slot, including manual `discover.scopes`
-
-**Default:** `auto`
-
-> **Note:** `get` also shows whether periodic snapshots currently reach the slot, e.g.
-> `> auto (periodic: yes)`. Applies live; no restart needed. Use `on` to send
-> neighbors to a custom broker without sending them to every other slot.
-
----
-
-#### View or change the neighbors publish interval (MQTT observer, PSRAM only)
-**Usage:**
-- `get mqtt.neighbors.interval`
-- `set mqtt.neighbors.interval <hours>`
-
-**Parameters:**
-- `hours`: how often to publish the neighbor table (12–336, default 24)
-
-**Default:** `24` (hours)
-
-> **Note:** Out-of-range values are rejected (not clamped). Requires a PSRAM board.
-
----
-
-#### View or change the MQTT reconnect probe interval (MQTT observer only)
-**Usage:**
-- `get mqtt.breaker.interval`
-- `set mqtt.breaker.interval <minutes>`
-
-**Parameters:**
-- `minutes`: how often a slot that has stopped reconnecting tries its broker again (10–30)
-
-**Default:** `30` (minutes)
-
-> **Note:** A disconnected slot retries after 10 s, 30 s, 1 min, 2 min, then every 5 min. After three more failed 5-minute retries it stops and waits this interval between single attempts. This setting does not change how often WiFi reconnects (every 5 min at most). When WiFi reconnects, each disconnected slot retries right away. Takes effect immediately; out-of-range values are rejected.
-
----
-
-#### View or change MQTT self-heal (MQTT observer only)
-**Usage:**
-- `get mqtt.selfheal`
-- `set mqtt.selfheal <on|off>`
-
-**Default:** `off`
-
-> **Note:** When the observer is stuck in a state only a reboot clears, the node sends an alert and reboots 1 min later. The states are a bridge stop that never completed (10 min), an MQTT client that could not be stopped (30 min), and every slot down for 2 h while NTP shows the internet is reachable. The all-slots-down hold adds up to 30 min of per-node random delay, chosen once at boot. Slots refused by their broker (wrong credentials) do not count. A node must be up 30 min first, each consecutive self-heal reboot doubles the wait (up to 8x), and after 5 in a row it only alerts. All-slots-down gets one reboot per outage, and only if no self-heal reboot of any cause has occurred since the last healthy period; after that it only alerts. Ten healthy minutes resets the count and re-arms all-slots-down, either with a connected slot or with the bridge deliberately off and clean. `get` also shows the last self-heal cause and count, or `none`. The repeater keeps working in all of these states.
-
----
-
-#### View or change the NTP server (MQTT observer only)
-**Usage:**
-- `get mqtt.ntp`
-- `set mqtt.ntp <hostname>`
-- `set mqtt.ntp none`
-
-**Description:** Sets the primary NTP server used for clock sync (required for JWT MQTT auth). On `set`, the device attempts an immediate sync of the just-configured server (primary only, so a typo fails fast) when WiFi is connected and the MQTT bridge is running.
-
-**Fallbacks:** If the primary fails, the firmware tries `pool.ntp.org`, `time.google.com`, `time.cloudflare.com`, `time.aws.com`, and `time.nist.gov` in order (skipping duplicates).
-
-**Default:** `pool.ntp.org` (when unset or `none`)
-
----
-
-#### Diagnose NTP server connectivity (MQTT observer only)
-**Usage:**
-- `get mqtt.ntp.diag`
-
-**Description:** Probes every configured NTP server (the custom primary, if set, plus the built-in fallbacks) and reports whether each responds. This is a pure connectivity diagnostic — it does **not** change the system clock. The command returns immediately: it reports the last completed probe and starts a fresh one in the background when the results are missing or more than 30 seconds old. A read taken while a probe is running says so; read again a few seconds later for the fresh results.
-
-- **Serial console:** prints a detailed table with each server's reported UTC time (or `FAIL`).
-- **Over LoRa:** returns the probe number and its age, then a compact `<server> ok|fail` list, one per line.
-
-Requires WiFi connected and the MQTT bridge running.
-
----
-
-#### View MQTT task stack headroom (MQTT observer only)
-**Usage:**
-- `get mqtt.stacks`
-
-**Output:** `> stk b=<bytes> l=<bytes> m1=<bytes> ...`, e.g. `> stk b=4032 l=3340 m1=1668 m2=1628`. Each value is the stack high-water mark (free bytes) for the MQTT bridge task (`b=`), the main loop task (`l=`, shown when the command runs from the loop task), the AsyncTCP task when it exists (`a=`), and each enabled slot's MQTT client task (`m1=` and so on). Fields that are not available are omitted.
-
----
-
-#### View the last crash report (MQTT observer only)
-**Usage:**
-- `get crash`
-
-**Output:** `> task=<name> pc=<hex> exc=<n> va=<hex> sha=<hex> bt=<hex> <hex> ...`, e.g. `> task=loopTask pc=42011bae exc=28 va=0000f8ba sha=1a499497 bt=42011bae 42003879 4200911a`, or `> none` when there is no dump and `> none (dump unreadable)` when a dump exists but could not be read back. After a panic the node reads the saved core dump from flash and shows the faulting task, program counter, exception cause, faulting address, the first 8 hex digits of the firmware's ELF SHA-256, and the backtrace addresses. A trailing `!` means the backtrace was flagged corrupt.
-
----
-
-#### Erase the stored crash dump (MQTT observer only)
-**Usage:**
-- `clear crash`
-
-**Output:** `OK - crash dump cleared`, or `ERR: crash dump erase failed`. Erases the core dump from flash and drops the record. The dump is also erased automatically after the first status message that carried it.
 
 ---
 
