@@ -149,7 +149,7 @@ bool MyMesh::processAck(const uint8_t *data) {
 
 mesh::Packet *MyMesh::createSelfAdvert() {
   uint8_t app_data[MAX_ADVERT_DATA_SIZE];
-  uint8_t app_data_len = _cli.buildAdvertData(ADV_TYPE_ROOM, app_data);
+  uint8_t app_data_len = _cli.buildAdvertData(ADV_TYPE_ROOM, app_data, timesync_node.feat1());
 
   return createAdvert(self_id, app_data, app_data_len);
 }
@@ -852,7 +852,7 @@ MyMesh::MyMesh(mesh::MainBoard &board, mesh::Radio &radio, mesh::MillisecondCloc
                mesh::RTCClock &rtc, mesh::MeshTables &tables)
     : mesh::Mesh(radio, ms, rng, rtc, *createObserverPacketManager(32), tables),
       region_map(key_store), temp_map(key_store),
-      _cli(board, rtc, sensors, region_map, acl, &_prefs, this),
+      _cli(board, rtc, sensors, region_map, acl, &_prefs, this), timesync_node(sensors, rtc),
       telemetry(MAX_PACKET_PAYLOAD - 4)
 #ifdef WITH_MQTT_BRIDGE
       , bridge(nullptr)
@@ -1003,6 +1003,7 @@ bool MyMesh::flashFromManifest(char* reply) {
 void MyMesh::begin(FILESYSTEM *fs) {
   mesh::Mesh::begin();
   _fs = fs;
+  timesync_node.begin(_fs);
   // load persisted prefs
   _cli.loadPrefs(_fs);
 
@@ -1553,7 +1554,7 @@ void MyMesh::handleCommand(uint32_t sender_timestamp, char *command, char *reply
     }
   } else if (memcmp(command, "set repeat on", 13) == 0) {
     strcpy(reply, "ERR - repeat now deprecated");
-  } else{
+  } else if (!timesync_node.handleCommand(command, reply)) {
     _cli.handleCommand(sender_timestamp, command, reply);  // common CLI commands
   }
 }
@@ -1573,6 +1574,13 @@ void MyMesh::loop() {
 #ifdef WITH_MQTT_BRIDGE
   // bridge.loop() is now handled by FreeRTOS task on Core 0 - no need to call it here
 #endif
+#ifdef WITH_MQTT_BRIDGE
+  timesync_node.setNtpSynced(bridge && bridge->isTimeSynced());
+#endif
+  if (timesync_node.advertDue(*getRNG())) {
+    mesh::Packet* advert = createSelfAdvert();
+    if (advert) sendZeroHop(advert);
+  }
 
   if (millisHasNowPassed(next_push) && acl.getNumClients() > 0) {
     // check for ACK timeouts
@@ -2234,3 +2242,9 @@ bool MyMesh::startNeighborDiscover(char* reply, bool periodic) {
   return true;
 }
 #endif // WITH_MQTT_NEIGHBORS
+
+void MyMesh::onAdvertRecv(mesh::Packet* packet, const mesh::Identity& id, uint32_t timestamp,
+                      const uint8_t* app_data, size_t app_data_len) {
+  mesh::Mesh::onAdvertRecv(packet, id, timestamp, app_data, app_data_len);
+  timesync_node.onAdvert(packet, id, timestamp, app_data, app_data_len);
+}

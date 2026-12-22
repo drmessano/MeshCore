@@ -5272,6 +5272,10 @@ bool MQTTBridge::syncTimeWithNTP(bool force, bool primary_only, int attempts_per
     bool was_ntp_synced = _ntp_synced;
     _ntp_synced = true;
     _last_ntp_sync = millis();
+    if (ntp_server_used) {
+      _ntp_answered_ms = millis();
+      _ntp_answered = true;
+    }
     sync_in_progress = false;
 
     MQTT_DEBUG_PRINTLN("Time synced: %lu (via %s)", epochTime,

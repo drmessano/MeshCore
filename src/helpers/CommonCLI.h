@@ -508,7 +508,7 @@ public:
   bool savePrefs(FILESYSTEM* _fs, bool save_mqtt = false);
   void handleCommand(uint32_t sender_timestamp, char* command, char* reply);
   mesh::MainBoard* getBoard() { return _board; }
-  uint8_t buildAdvertData(uint8_t node_type, uint8_t* app_data);
+  uint8_t buildAdvertData(uint8_t node_type, uint8_t* app_data, uint16_t feat1 = 0);
 #ifdef WITH_MQTT_BRIDGE
   // Observer config (MQTT/WiFi/timezone/SNMP/alert), persisted to /mqtt.json.
   // Exposed so the app can hand it to MQTTBridge/AlertReporter, which read these

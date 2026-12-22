@@ -1393,6 +1393,15 @@ bool CommonCLI::handleObserverCommand(uint32_t sender_timestamp, char* command, 
         _board->otaCheck(_prefs->ota_channel, _callbacks->getFirmwareVer(), reply);
       }
     } else {
+#if defined(OTA_HTTPS_ONLY)
+      // No pre-check: an HTTPS fetch may not fit beside the running bridge. The deferred
+      // update stops the bridge first, and resumes it if there is nothing to install.
+      if (_callbacks->beginDeferredOtaUpdate()) {
+        strcpy(reply, "Beginning update... reboots only if a newer build installs. Check 'ver' after.");
+      } else {
+        strcpy(reply, "ERR: online OTA not available");
+      }
+#else
       // `ota update`: cheap pre-check first (plain HTTP, bridge stays up). Only
       // schedule the real update — which tears the bridge down, flashes, and
       // reboots — when an applicable build actually exists. otaFromManifest(dry)
@@ -1429,6 +1438,7 @@ bool CommonCLI::handleObserverCommand(uint32_t sender_timestamp, char* command, 
           strcpy(reply, "ERR: online OTA not available");
         }
       }
+#endif
     }
 #else
     strcpy(reply, "ERR: online OTA not supported on this build");

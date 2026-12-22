@@ -23,6 +23,7 @@
 #include <helpers/AlertReporter.h>
 #include <helpers/TxtDataHelpers.h>
 #include <helpers/CommonCLI.h>
+#include <helpers/TimeSyncNode.h>
 #include <helpers/StatsFormatHelper.h>
 #include <helpers/ClientACL.h>
 #include <helpers/ReplyEchoGuard.h>
@@ -131,6 +132,7 @@ class MyMesh : public mesh::Mesh, public CommonCLICallbacks
   ClientACL acl;
   ReplyEchoGuard _reply_echo;
   CommonCLI _cli;
+  TimeSyncNode timesync_node;
   unsigned long dirty_contacts_expiry;
   uint8_t reply_data[MAX_PACKET_PAYLOAD];
   unsigned long next_push;
@@ -232,6 +234,7 @@ class MyMesh : public mesh::Mesh, public CommonCLICallbacks
   int handleRequest(ClientInfo* sender, uint32_t sender_timestamp, uint8_t* payload, size_t payload_len);
 
 protected:
+  void onAdvertRecv(mesh::Packet* packet, const mesh::Identity& id, uint32_t timestamp, const uint8_t* app_data, size_t app_data_len) override;
   float getAirtimeBudgetFactor() const override {
     return _prefs.airtime_factor;
   }

@@ -72,7 +72,12 @@ void ESP32Board::otaCheck(uint8_t channel, const char* current_ver, char reply[]
   portEXIT_CRITICAL(&ota_check_mux);
 
   // Core 0's idle task frees the finished worker's stack and TCB.
-  if (read.start && xTaskCreatePinnedToCore(ota_check_entry, "ota-check", 8192,
+  if (read.start && xTaskCreatePinnedToCore(ota_check_entry, "ota-check",
+#if defined(OTA_HTTPS_ONLY)
+                                           24576,
+#else
+                                           8192,
+#endif
                                            nullptr, 1, nullptr, 0) != pdPASS) {
     strcpy(snapshot, "ERR: OTA task spawn failed");
     portENTER_CRITICAL(&ota_check_mux);
@@ -235,8 +240,12 @@ bool ESP32Board::otaFromManifest(const char* manifest_base, const char* current_
   // dedicated task and block here until it finishes. The stack is freed when the
   // task exits; on a successful update the chip reboots inside it.
   // `ota check` is plain HTTP, so it takes the smaller stack.
-  static const uint32_t kOtaCheckTaskStack = 8192;
   static const uint32_t kOtaUpdateTaskStack = 24576;
+#if defined(OTA_HTTPS_ONLY)
+  static const uint32_t kOtaCheckTaskStack = kOtaUpdateTaskStack;  // the check does TLS too
+#else
+  static const uint32_t kOtaCheckTaskStack = 8192;
+#endif
   NetworkLink& network = activeNetworkLink();
   network.lockSwitching();
   OtaTaskArgs args = { this, manifest_base, current_ver, dry_run, reply, false, {false} };
@@ -284,7 +293,13 @@ bool ESP32Board::otaFromManifestImpl(const char* manifest_base, const char* curr
       rootca_crt_bundle_end > rootca_crt_bundle_start) {
     bundle_len = (size_t)(rootca_crt_bundle_end - rootca_crt_bundle_start);
   }
-  if (!dry_run && bundle_len == 0) {
+  // OTA_HTTPS_ONLY: for hosts that redirect HTTP to HTTPS (GitHub Pages).
+#if defined(OTA_HTTPS_ONLY)
+  const bool plain_http = false;
+#else
+  const bool plain_http = dry_run;
+#endif
+  if (!plain_http && bundle_len == 0) {
     strcpy(reply, "ERR: no embedded cert bundle");
     return false;
   }
@@ -296,7 +311,7 @@ bool ESP32Board::otaFromManifestImpl(const char* manifest_base, const char* curr
   HTTPClient http;
   WiFiClientSecure mclient;  // only used for the HTTPS (update) path
 
-  if (dry_run) {
+  if (plain_http) {
     // `ota check`: fetch over PLAIN HTTP. With no TLS handshake the fetch costs
     // negligible heap, so the check runs with the MQTT bridge UP even on no-PSRAM
     // — where the cert-bundle TLS verify would otherwise exhaust internal heap

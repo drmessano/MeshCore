@@ -325,7 +325,7 @@ uint8_t SensorMesh::handleRequest(ClientInfo* from, uint32_t sender_timestamp, u
 
 mesh::Packet* SensorMesh::createSelfAdvert() {
   uint8_t app_data[MAX_ADVERT_DATA_SIZE];
-  uint8_t app_data_len = _cli.buildAdvertData(ADV_TYPE_SENSOR, app_data);
+  uint8_t app_data_len = _cli.buildAdvertData(ADV_TYPE_SENSOR, app_data, timesync_node.feat1());
 
   return createAdvert(self_id, app_data, app_data_len);
 }
@@ -608,7 +608,7 @@ void SensorMesh::handleCommand(ClientInfo* from, uint32_t sender_timestamp, char
       board.setGpio(val);
     }
     sprintf(reply, "%x", board.getGpio());
-  } else{
+  } else if (!timesync_node.handleCommand(command, reply)) {
     _cli.handleCommand(sender_timestamp, command, reply);  // common CLI commands
   }
 }
@@ -884,7 +884,7 @@ void SensorMesh::onAckRecv(mesh::Packet* packet, uint32_t ack_crc) {
 SensorMesh::SensorMesh(mesh::MainBoard& board, mesh::Radio& radio, mesh::MillisecondClock& ms, mesh::RNG& rng, mesh::RTCClock& rtc, mesh::MeshTables& tables)
      : mesh::Mesh(radio, ms, rng, rtc, *new StaticPoolPacketManager(32), tables),
       region_map(key_store), temp_map(key_store),
-      _cli(board, rtc, sensors, region_map, acl, &_prefs, this),
+      _cli(board, rtc, sensors, region_map, acl, &_prefs, this), timesync_node(sensors, rtc),
       telemetry(MAX_PACKET_PAYLOAD - 4)
 {
   next_local_advert = next_flood_advert = 0;
@@ -930,6 +930,7 @@ SensorMesh::SensorMesh(mesh::MainBoard& board, mesh::Radio& radio, mesh::Millise
 void SensorMesh::begin(FILESYSTEM* fs) {
   mesh::Mesh::begin();
   _fs = fs;
+  timesync_node.begin(_fs);
   // load persisted prefs
   _cli.loadPrefs(_fs);
 
@@ -1101,6 +1102,11 @@ bool  SensorMesh::getGPS(uint8_t channel, float& lat, float& lon, float& alt) {
 void SensorMesh::loop() {
   mesh::Mesh::loop();
 
+  if (timesync_node.advertDue(*getRNG())) {
+    mesh::Packet* advert = createSelfAdvert();
+    if (advert) sendZeroHop(advert);
+  }
+
   if (next_flood_advert && millisHasNowPassed(next_flood_advert)) {
     mesh::Packet* pkt = createSelfAdvert();
     unsigned long delay_millis = 0;
@@ -1218,4 +1224,10 @@ void SensorMesh::loop() {
     acl.save(_fs);
     dirty_contacts_expiry = 0;
   }
+}
+
+void SensorMesh::onAdvertRecv(mesh::Packet* packet, const mesh::Identity& id, uint32_t timestamp,
+                      const uint8_t* app_data, size_t app_data_len) {
+  mesh::Mesh::onAdvertRecv(packet, id, timestamp, app_data, app_data_len);
+  timesync_node.onAdvert(packet, id, timestamp, app_data, app_data_len);
 }

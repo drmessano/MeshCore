@@ -1,0 +1,87 @@
+name: Build Observer + Timesync (OTA)
+
+# Builds the room server observer with timesync and publishes it to the 'ota' branch,
+# which GitHub Pages serves to the device's 'ota update' command.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - observer-timesync
+    paths-ignore:
+      - '**.md'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: observer-timesync-ota
+  cancel-in-progress: false
+
+env:
+  TARGET: Heltec_Wireless_Tracker_room_server_observer_mqtt
+  FIRMWARE_VERSION: v1.19.0
+  OTA_URL: https://drmessano.github.io/MeshCore
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Build Environment
+        uses: ./.github/actions/setup-build-environment
+
+      - name: Build
+        shell: bash
+        run: |
+          export FIRMWARE_BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
+          # every channel points at this fork, so 'ota branch' cannot pull other firmware
+          export OTA_MANIFEST_BASE_URL="$OTA_URL" OTA_MANIFEST_BASE_STABLE_URL="$OTA_URL"
+          export OTA_MANIFEST_BASE_DEV_URL="$OTA_URL" OTA_MANIFEST_BASE_POLL_URL="$OTA_URL"
+          export PLATFORMIO_BUILD_FLAGS="-DOTA_HTTPS_ONLY=1"
+          set -o pipefail
+          ./build.sh build-firmware "$TARGET" 2>&1 | tee build.log || true
+
+          # build.sh can exit 0 after a failed compile, so check for the files themselves
+          if ! ls out/"$TARGET"-*-merged.bin >/dev/null 2>&1 || [ ! -s "out/$TARGET.partsig" ]; then
+            grep -E 'error:|Error [0-9]|undefined reference|overflowed|region .* will not fit' build.log \
+              | head -9 | while IFS= read -r line; do echo "::error::${line}"; done
+            echo "::error::no firmware was produced for $TARGET"
+            exit 1
+          fi
+
+      - name: Write manifest
+        shell: bash
+        run: |
+          APP=$(cd out && ls "$TARGET"-*.bin | grep -v -- '-merged\.bin$')
+          MERGED=$(cd out && ls "$TARGET"-*-merged.bin)
+          mkdir site
+          cp "out/$APP" "out/$MERGED" site/
+          touch site/.nojekyll
+          jq -n \
+            --arg file "$OTA_URL/$APP" \
+            --arg version "$FIRMWARE_VERSION.$GITHUB_RUN_NUMBER" \
+            --arg base "$FIRMWARE_VERSION" \
+            --arg hash "$(git rev-parse --short HEAD)" \
+            --argjson build "$GITHUB_RUN_NUMBER" \
+            --arg partSig "$(tr -d '\n' < "out/$TARGET.partsig")" \
+            '{file:$file, version:$version, baseVersion:$base, hash:$hash, build:$build, partSig:$partSig}' \
+            > "site/$TARGET.json"
+          cat "site/$TARGET.json"
+          printf '# Observer + timesync firmware\n\nUSB (first install): `%s`\n' "$MERGED" > site/README.md
+
+      - name: Publish to the ota branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd site
+          git init -q -b ota
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Observer timesync build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::8})"
+          # one commit only: old binaries are not kept in history
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ota
