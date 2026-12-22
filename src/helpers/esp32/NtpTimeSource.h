@@ -34,7 +34,7 @@ class NtpTimeSource {
   fs::FS* _fs = NULL;
   Prefs _prefs;
   State _state = IDLE;
-  bool _synced = false, _suspended = false;
+  bool _synced = false, _suspended = false, _gps = false;
   uint32_t _next_ms = 0, _started_ms = 0, _synced_ms = 0;
 
   static volatile bool& replied() {
@@ -104,10 +104,16 @@ public:
     _suspended = true;
   }
 
-  void loop() {
+  /** \param  gps  true while GPS has the clock: NTP then stays off, as GPS ranks above it */
+  void loop(bool gps) {
+    _gps = gps;
     uint32_t now = millis();
     if (_synced && !isSynced()) _synced = false;   // before millis() wraps past it
     if (_suspended || _prefs.ssid[0] == 0) return;
+    if (_gps) {
+      if (_state != IDLE) radioOff();
+      return;
+    }
 
     if (_state == IDLE) {
       if ((int32_t)(now - _next_ms) < 0) return;
@@ -146,6 +152,8 @@ public:
                         _prefs.server[0] ? _prefs.server : NTP_DEFAULT_SERVER);
       if (_suspended) {
         strcpy(&reply[len], "Stopped for OTA until reboot");
+      } else if (_gps) {
+        strcpy(&reply[len], "Paused: GPS has the clock");
       } else if (_synced) {
         sprintf(&reply[len], "Last reply: %lus ago", (unsigned long)((millis() - _synced_ms) / 1000));
       } else {

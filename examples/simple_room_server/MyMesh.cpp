@@ -1022,7 +1022,7 @@ void MyMesh::loop() {
   mesh::Mesh::loop();
 
 #ifdef WITH_NTP_TIME
-  ntp_time.loop();
+  ntp_time.loop(timesync_node.hasGps());
   timesync_node.setNtpSynced(ntp_time.isSynced());
 #endif
 
