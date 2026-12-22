@@ -37,15 +37,38 @@ Commands are entered over the USB serial console or as admin over the mesh.
 
 A node only takes time from a trusted node it hears **directly** (zero-hop). Relays carry it further.
 
-Check the result with `timesync`:
-
-```
-TimeSync: on, relay: off, own clock: none, trust: 1
-Stratum: 1, interval: 60m
-Last: a1b2c3d4 +12s, 340s ago
-```
+Check the result with `timesync` (see [Reading the status](#reading-the-status)).
 
 The first update arrives with the source's next zero-hop advert. Run `advert.zerohop` on the source to avoid waiting.
+
+## Reading the status
+
+Run `timesync` over USB, or as admin over the mesh, to see whether a relay or listener is following a time source or freewheeling:
+
+```
+TimeSync: on, relay: on, own clock: none, trust: 1
+Stratum: 2, interval: 60m
+Last: A1B2C3D4 +12s, 340s ago
+Adj: 3
+```
+
+`Stratum` is the line to read:
+
+| Stratum | Meaning |
+|---|---|
+| `1` | The node has its own source (GPS, NTP or a set time) |
+| `2` or higher | It heard a trusted source in the last 3 hours, this many steps from real time |
+| `-` | Freewheeling: nothing trusted heard in 3 hours, or nothing since reboot |
+
+The other lines:
+
+- `own clock` is `gps`, `ntp` or `feed` (set with `set timesync.time`) on a source, otherwise `none`.
+- `Last` shows which node last moved the clock (the start of its public key), by how much, and how long ago.
+- `Adj` counts how many times the clock has been moved since reboot.
+
+`Last` and `Adj` only count actual changes. A synced node whose clock is already within 2 seconds can show `Last: -none-`, so go by `Stratum`. The status does not say how long ago the source was last heard, only that it was within 3 hours.
+
+Companion radios do not take part in time sync, so they show nothing about it. From a companion, log in to a relay as admin and run `timesync`.
 
 ## When the clock changes
 
