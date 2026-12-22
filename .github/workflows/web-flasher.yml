@@ -60,7 +60,9 @@ jobs:
             gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" \
                 --jq '.[] | select(.name | test("\\.(bin|uf2|zip|hex)$")) | "\(.id) \(.name)"' |
             while read -r asset name; do
-              gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset" > "releases/$name"
+              # curl, because gh refuses to write binary files that look like terminal codes
+              curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/octet-stream' \
+                "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/assets/$asset" -o "releases/$name"
             done
           done
           echo "$(ls releases | wc -l) files downloaded"
