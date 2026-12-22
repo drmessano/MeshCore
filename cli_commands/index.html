@@ -1596,6 +1596,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#get-time-from-ntp-esp32-room-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get time from NTP (ESP32 room server)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3518,6 +3529,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#get-time-from-ntp-esp32-room-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get time from NTP (ESP32 room server)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4639,6 +4661,14 @@ region save
 <p><strong>Parameters:</strong>
 - <code>epoch_seconds</code>: Unix epoch time</p>
 <p><strong>Note:</strong> The node acts as a stratum 1 source for one hour after each use.</p>
+<hr />
+<h4 id="get-time-from-ntp-esp32-room-server">Get time from NTP (ESP32 room server)</h4>
+<p><strong>Usage:</strong>
+- <code>ntp</code>
+- <code>set wifi.ssid &lt;name&gt;</code>
+- <code>set wifi.pwd &lt;password&gt;</code>
+- <code>set ntp.server &lt;name&gt;</code></p>
+<p><strong>Note:</strong> Wi-Fi is used only to sync, once an hour. <code>set wifi.ssid none</code> turns it off. The default server is <code>pool.ntp.org</code>. See <a href="../timesync/#ntp-room-server">Time Sync</a>.</p>
 <hr />
 <h3 id="sensors-when-sensor-support-is-compiled-in">Sensors (When sensor support is compiled in)</h3>
 <h4 id="view-the-list-of-sensors-on-this-node">View the list of sensors on this node</h4>

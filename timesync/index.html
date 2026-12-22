@@ -744,6 +744,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ntp-room-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NTP (room server)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ntp-observer-firmware" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -866,6 +877,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ntp-room-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NTP (room server)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ntp-observer-firmware" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -938,7 +960,7 @@
 <tbody>
 <tr>
 <td><strong>Source</strong></td>
-<td>A GPS fix, an NTP server (<a href="#ntp-observer-firmware">observer firmware</a> only), or <code>set timesync.time</code></td>
+<td>A GPS fix, an NTP server (<a href="#ntp-room-server">ESP32 room server</a> or <a href="#ntp-observer-firmware">observer firmware</a>), or <code>set timesync.time</code></td>
 <td>Yes, at stratum 1</td>
 </tr>
 <tr>
@@ -1021,6 +1043,17 @@ Adj: 3
 <p>A node that passes time on sends a zero-hop advert a few seconds after first hearing its source, then every <code>timesync.interval</code> minutes. These adverts use airtime.</p>
 <h2 id="commands">Commands</h2>
 <p>See <a href="../cli_commands/#time-sync">Time Sync in CLI Commands</a>.</p>
+<h2 id="ntp-room-server">NTP (room server)</h2>
+<p>The room server firmware on ESP32 boards can get its time from an NTP server, and is then a stratum 1 source. nRF52 and other boards without Wi-Fi can't.</p>
+<pre><code>set wifi.ssid &lt;network name&gt;
+set wifi.pwd &lt;password&gt;
+</code></pre>
+<p>That is all it needs. Wi-Fi comes on for a few seconds once an hour and is otherwise off. Check it with <code>ntp</code>:</p>
+<pre><code>Wi-Fi: mynetwork, server: pool.ntp.org
+Last reply: 340s ago
+</code></pre>
+<p><code>timesync</code> then shows <code>own clock: ntp</code>. To use another server, <code>set ntp.server &lt;name&gt;</code>. To turn NTP off, <code>set wifi.ssid none</code>.</p>
+<p><code>start ota</code> takes over the Wi-Fi, so NTP stops until the next reboot.</p>
 <h2 id="ntp-observer-firmware">NTP (observer firmware)</h2>
 <p>The <a href="https://github.com/drmessano/MeshCore/tree/observer-timesync">observer firmware</a> is a stratum 1 source while an NTP server has answered in the last 3 hours. Set up its Wi-Fi and it needs no GPS and no manual time.</p>
 <h2 id="feeding-a-source-from-a-computer">Feeding a source from a computer</h2>
