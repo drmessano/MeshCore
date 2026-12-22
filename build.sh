@@ -195,6 +195,9 @@ build_all_firmwares_matching() {
 build_all_firmwares_by_suffix() {
   envs=($(get_pio_envs_ending_with_string "$1"))
   for env in "${envs[@]}"; do
+    if grep -qxF -- "$env" release-skip.txt 2>/dev/null; then
+      continue
+    fi
     build_firmware $env
   done
 }

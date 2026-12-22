@@ -1,0 +1,14 @@
+# Targets left out of release builds, one PlatformIO env name per line.
+# These are carried devices (cards, tags, wearables, keyboard handhelds).
+t1000e_repeater
+t1000e_room_server
+MeshTracker_X1_repeater
+MeshTracker_X1_room_server
+LilyGo_T-Echo_Card_repeater
+LilyGo_T-Echo_Card_room_server
+ThinkNode_M3_repeater
+ThinkNode_M3_room_server
+RAK_WisMesh_Tag_repeater
+RAK_WisMesh_Tag_room_server
+LilyGo_T_Impulse_Plus_repeater
+LilyGo_TDeck_repeater
