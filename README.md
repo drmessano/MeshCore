@@ -1,5 +1,8 @@
 ## About MeshCore
 
+[![Repeater firmware](https://github.com/drmessano/MeshCore/actions/workflows/build-repeater-firmwares.yml/badge.svg)](https://github.com/drmessano/MeshCore/actions/workflows/build-repeater-firmwares.yml)
+[![Room server firmware](https://github.com/drmessano/MeshCore/actions/workflows/build-room-server-firmwares.yml/badge.svg)](https://github.com/drmessano/MeshCore/actions/workflows/build-room-server-firmwares.yml)
+
 MeshCore is a lightweight, portable C++ library that enables multi-hop packet routing for embedded projects using LoRa and other packet radios. It is designed for developers who want to create resilient, decentralized communication networks that work without the internet.
 
 ## 🔍 What is MeshCore?
