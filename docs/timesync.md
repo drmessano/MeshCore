@@ -114,15 +114,74 @@ The [observer firmware](https://github.com/drmessano/MeshCore/tree/observer-time
 
 ## Feeding a source from a computer
 
-A node without GPS or NTP can be fed over USB from an NTP server or a serial clock, using `tools/timesync_feed.py` from the [meshcore-timesync](https://github.com/drmessano/meshcore-timesync) library:
+A node without GPS or NTP can be fed over USB by a computer that reads the time from **NMEA over serial** (a GPS receiver or a clock) or from an NTP server. The computer runs `tools/timesync_feed.py` from the [meshcore-timesync](https://github.com/drmessano/meshcore-timesync) library, which sends `set timesync.time` to the node. The node is then a stratum 1 source.
 
 ```sh
+git clone https://github.com/drmessano/meshcore-timesync
+cd meshcore-timesync
 pip install pyserial
-tools/timesync_feed.py --node /dev/cu.usbserial-0001 --ntp pool.ntp.org
-tools/timesync_feed.py --node /dev/cu.usbserial-0001 --clock-port /dev/cu.usbserial-FTDI --clock-baud 9600
 ```
 
-It sends the time every 15 minutes. The node stops acting as a source an hour after the last one. The serial clock format is NMEA RMC by default.
+It needs Python 3.8 or later.
+
+### NMEA over serial
+
+You need two serial ports: one for the node and one for the time device. Use a USB adapter that matches the device's signal level, RS-232 or TTL.
+
+First check what the tool reads, without touching a node:
+
+```sh
+tools/timesync_feed.py --clock-port /dev/ttyUSB1 --clock-baud 9600 --dry-run --once
+```
+
+Then feed the node:
+
+```sh
+tools/timesync_feed.py --node /dev/ttyUSB0 --clock-port /dev/ttyUSB1 --clock-baud 9600
+```
+
+Port names depend on the computer, for example `/dev/ttyUSB0` on Linux, `/dev/cu.usbserial-0001` on macOS or `COM3` on Windows. The port is opened as 8N1, and `--clock-baud` defaults to 9600.
+
+| `--format` | Reads |
+|---|---|
+| `rmc` (default) | NMEA RMC, only while its status is `A` (receiver locked) |
+| `zda` | NMEA ZDA. It has no lock flag, so a device that lost its reference is still believed |
+| `nmea` | Either of the two |
+| `strptime` | Another text format, given with `--strptime-format`, in UTC |
+
+Prefer RMC if the device can send it. Lines with a bad NMEA checksum are ignored.
+
+### From an NTP server
+
+```sh
+tools/timesync_feed.py --node /dev/ttyUSB0 --ntp pool.ntp.org
+```
+
+### Fine tuning
+
+A serial line starts some time after the second it states, often a few hundred milliseconds. To measure that delay against an NTP server:
+
+```sh
+tools/timesync_feed.py --clock-port /dev/ttyUSB1 --calibrate-ntp pool.ntp.org
+```
+
+It prints the `--line-offset-ms` value to add from then on. The node counts whole seconds, so this matters only when the delay is large.
+
+| Option | Meaning |
+|---|---|
+| `--interval` | Seconds between updates: 900 by default, under 3600 |
+| `--line-offset-ms` | Delay of the serial line after the time it states |
+| `--mark` | Which byte of the line marks the time: `first` (default) or `last` |
+| `--latency-ms` | Delay between sending the command and the node applying it |
+| `--once` | Set the time once and exit |
+
+`--help` lists them all.
+
+### Keeping it running
+
+The tool runs until stopped and logs each update. A failed update is logged and tried again at the next interval. If a USB adapter is unplugged, restart the tool. The node stops acting as a source an hour after the last update.
+
+One copy feeds one node. Only one program can read a serial time device, so feed other nodes from NTP, or let them follow the first node over LoRa.
 
 ## Limits
 
