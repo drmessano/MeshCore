@@ -48,6 +48,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # surface the reason in the run summary if anything here fails
+          exec 2> >(tee errors.log >&2)
+          trap 'sleep 1; tail -n 4 errors.log | while IFS= read -r l; do echo "::error::$l"; done' ERR
+          set -E
           mkdir releases
           for prefix in repeater- room-server-; do
             id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
