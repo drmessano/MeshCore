@@ -1519,6 +1519,89 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#time-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time Sync
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time Sync">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#view-time-sync-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View time sync status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-whether-time-sync-is-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change whether time sync is on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-whether-this-node-passes-time-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change whether this node passes time on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-the-trusted-time-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change the trusted time sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-the-advert-interval-used-to-pass-time-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change the advert interval used to pass time on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-the-time-and-act-as-a-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set the time and act as a source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sensors-when-sensor-support-is-compiled-in" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2086,6 +2169,33 @@
     
   
     Terminal Chat CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../timesync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Sync
   
 
     
@@ -3331,6 +3441,89 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#time-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time Sync
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time Sync">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#view-time-sync-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View time sync status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-whether-time-sync-is-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change whether time sync is on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-whether-this-node-passes-time-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change whether this node passes time on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-the-trusted-time-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change the trusted time sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-the-advert-interval-used-to-pass-time-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change the advert interval used to pass time on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-the-time-and-act-as-a-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set the time and act as a source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sensors-when-sensor-support-is-compiled-in" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3596,6 +3789,7 @@
 </ul>
 </li>
 <li><a href="#gps-when-gps-support-is-compiled-in">GPS</a></li>
+<li><a href="#time-sync">Time Sync</a></li>
 <li><a href="#sensors-when-sensor-support-is-compiled-in">Sensors</a></li>
 <li><a href="#bridge-when-bridge-support-is-compiled-in">Bridge</a></li>
 <li><a href="#ethernet-when-ethernet-support-is-compiled-in">Ethernet</a></li>
@@ -4401,6 +4595,50 @@ region save
   - <code>prefs</code>: location stored in node's lat and lon settings (can be different from gps value)</p>
 <p><strong>Default:</strong> <code>prefs</code></p>
 <p><strong>Note:</strong> <code>gps advert</code> command is the old format but is only accessible when a gps is attached to the unit. It has been kept for compatibility but one should prefer using <code>get/set</code> commands instead.</p>
+<hr />
+<h3 id="time-sync">Time Sync</h3>
+<p>See <a href="../timesync/">Time Sync</a> for how it works and how to set it up.</p>
+<h4 id="view-time-sync-status">View time sync status</h4>
+<p><strong>Usage:</strong> <code>timesync</code></p>
+<hr />
+<h4 id="view-or-change-whether-time-sync-is-on">View or change whether time sync is on</h4>
+<p><strong>Usage:</strong>
+- <code>get timesync</code>
+- <code>set timesync &lt;state&gt;</code></p>
+<p><strong>Parameters:</strong>
+- <code>state</code>: <code>on</code>|<code>off</code></p>
+<p><strong>Default:</strong> <code>on</code></p>
+<p><strong>Note:</strong> When on, the node accepts time from trusted neighbours and marks its adverts if it has a good clock.</p>
+<hr />
+<h4 id="view-or-change-whether-this-node-passes-time-on">View or change whether this node passes time on</h4>
+<p><strong>Usage:</strong>
+- <code>get timesync.relay</code>
+- <code>set timesync.relay &lt;state&gt;</code></p>
+<p><strong>Parameters:</strong>
+- <code>state</code>: <code>on</code>|<code>off</code></p>
+<p><strong>Default:</strong> <code>off</code></p>
+<hr />
+<h4 id="view-or-change-the-trusted-time-sources">View or change the trusted time sources</h4>
+<p><strong>Usage:</strong>
+- <code>get timesync.trust</code>
+- <code>set timesync.trust &lt;keys&gt;</code></p>
+<p><strong>Parameters:</strong>
+- <code>keys</code>: up to 8 public keys separated by commas (whole 64-character keys, or prefixes of 8-16 hex characters), or <code>none</code></p>
+<p><strong>Default:</strong> <code>none</code></p>
+<hr />
+<h4 id="view-or-change-the-advert-interval-used-to-pass-time-on">View or change the advert interval used to pass time on</h4>
+<p><strong>Usage:</strong>
+- <code>get timesync.interval</code>
+- <code>set timesync.interval &lt;minutes&gt;</code></p>
+<p><strong>Parameters:</strong>
+- <code>minutes</code>: 10-120</p>
+<p><strong>Default:</strong> <code>60</code></p>
+<hr />
+<h4 id="set-the-time-and-act-as-a-source">Set the time and act as a source</h4>
+<p><strong>Usage:</strong> <code>set timesync.time &lt;epoch_seconds&gt;</code></p>
+<p><strong>Parameters:</strong>
+- <code>epoch_seconds</code>: Unix epoch time</p>
+<p><strong>Note:</strong> The node acts as a stratum 1 source for one hour after each use.</p>
 <hr />
 <h3 id="sensors-when-sensor-support-is-compiled-in">Sensors (When sensor support is compiled in)</h3>
 <h4 id="view-the-list-of-sensors-on-this-node">View the list of sensors on this node</h4>
