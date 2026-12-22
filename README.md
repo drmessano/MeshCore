@@ -1,5 +1,7 @@
 ## About MeshCore
 
+**[Web flasher](https://drmessano.github.io/MeshCore/)** for this fork: MeshCore with timesync, and the observer with timesync.
+
 [![Repeater firmware](https://github.com/drmessano/MeshCore/actions/workflows/build-repeater-firmwares.yml/badge.svg)](https://github.com/drmessano/MeshCore/actions/workflows/build-repeater-firmwares.yml)
 [![Room server firmware](https://github.com/drmessano/MeshCore/actions/workflows/build-room-server-firmwares.yml/badge.svg)](https://github.com/drmessano/MeshCore/actions/workflows/build-room-server-firmwares.yml)
 

@@ -1,0 +1,89 @@
+name: Publish web flasher
+
+# Puts the web flasher and the firmware of both branches on the 'ota' branch (GitHub Pages):
+# main's from the newest repeater-*/room-server-* releases (drafts included), the observer
+# builds as already published there.
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Build Repeater Firmwares
+      - Build Room Server Firmwares
+      - Build Observer + Timesync (OTA)
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - 'flasher/**'
+      - '.github/workflows/web-flasher.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-flasher
+  cancel-in-progress: false
+
+env:
+  # pinned, so an upstream change cannot alter or break the site unnoticed
+  FLASHER_COMMIT: 45a5257bf792b11a83f4c51c18d4f312addfb677
+  ICON_FONT: https://cdn.jsdelivr.net/npm/beercss@3.11.33/dist/cdn/material-symbols-outlined.woff2
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the MeshCore flasher
+        run: |
+          git init -q upstream
+          git -C upstream fetch -q --depth 1 https://github.com/meshcore-dev/flasher.meshcore.io.git "$FLASHER_COMMIT"
+          git -C upstream checkout -q FETCH_HEAD
+          curl -fsSL "$ICON_FONT" -o upstream/css/material-symbols-outlined.woff2
+
+      - name: Download the newest standard firmware releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir releases
+          for prefix in repeater- room-server-; do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+                   --jq "[.[] | select((.tag_name | startswith(\"$prefix\")) and (.assets | length > 0))] | sort_by(.created_at) | last | .id // empty")
+            if [ -z "$id" ]; then echo "::warning::no release with files for $prefix tags"; continue; fi
+            gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" \
+                --jq '.[] | select(.name | test("\\.(bin|uf2|zip|hex)$")) | "\(.id) \(.name)"' |
+            while read -r asset name; do
+              gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset" > "releases/$name"
+            done
+          done
+          echo "$(ls releases | wc -l) files downloaded"
+
+      - name: Build and publish the site
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # an observer build may publish at the same time: only replace what we started from
+          for attempt in 1 2 3; do
+            rm -rf site
+            git clone -q --depth 1 --branch ota "$REPO" site
+            base=$(git -C site rev-parse HEAD)
+            rm -rf site/.git
+            python3 flasher/build_site.py upstream site releases
+            du -sh site
+            (
+              cd site
+              git init -q -b ota
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add -A
+              git commit -qm "Web flasher ${GITHUB_RUN_NUMBER}"
+              git push -q --force-with-lease=ota:"$base" "$REPO" ota
+            ) && exit 0
+            echo "ota changed while publishing, trying again"
+          done
+          exit 1
