@@ -89,7 +89,7 @@ get_pio_envs_ending_with_string() {
   shopt -s nocasematch
   envs=($(get_pio_envs))
   for env in "${envs[@]}"; do
-    if [[ "$env" == *${1} ]]; then
+    if [[ "$env" == *${1} ]] && ! grep -qxF -- "$env" release-skip.txt 2>/dev/null; then
       echo $env
     fi
   done
@@ -195,9 +195,6 @@ build_all_firmwares_matching() {
 build_all_firmwares_by_suffix() {
   envs=($(get_pio_envs_ending_with_string "$1"))
   for env in "${envs[@]}"; do
-    if grep -qxF -- "$env" release-skip.txt 2>/dev/null; then
-      continue
-    fi
     build_firmware $env
   done
 }
