@@ -1,0 +1,1335 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the open source MeshCore firmware">
+      
+      
+      
+        <link rel="canonical" href="https://drmessano.github.io/MeshCore/docs/timesync/">
+      
+      
+        <link rel="prev" href="../terminal_chat_cli/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Time Sync - MeshCore Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../_stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#time-sync" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MeshCore Docs" class="md-header__button md-logo" aria-label="MeshCore Docs" data-md-component="logo">
+      
+  <img src="../_assets/meshcore.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MeshCore Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Time Sync
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/drmessano/MeshCore/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    drmessano/MeshCore
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MeshCore Docs" class="md-nav__button md-logo" aria-label="MeshCore Docs" data-md-component="logo">
+      
+  <img src="../_assets/meshcore.svg" alt="logo">
+
+    </a>
+    MeshCore Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/drmessano/MeshCore/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    drmessano/MeshCore
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli_commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../companion_cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Companion CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../companion_protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Companion Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequently Asked Questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kiss_modem_protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MeshCore KISS Modem Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nrf52_power_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nRF52 Power Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../number_allocations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Number Allocations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../observer_install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observer + room server + timesync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../packet_format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packet Format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../payloads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payload Format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qr_codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QR Codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../radio_presets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radio Presets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats_binary_frames/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats Binary Frame Structures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terminal_chat_cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal Chat CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Sync
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-clock-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the clock changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ntp-room-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NTP (room server)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ntp-observer-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NTP (observer firmware)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feeding-a-source-from-a-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feeding a source from a computer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Feeding a source from a computer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nmea-over-serial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NMEA over serial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-an-ntp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From an NTP server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fine-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fine tuning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keeping-it-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping it running
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-clock-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the clock changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ntp-room-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NTP (room server)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ntp-observer-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NTP (observer firmware)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feeding-a-source-from-a-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feeding a source from a computer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Feeding a source from a computer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nmea-over-serial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NMEA over serial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-an-ntp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From an NTP server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fine-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fine tuning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keeping-it-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping it running
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/drmessano/MeshCore/edit/main/docs/timesync.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="time-sync">Time Sync</h1>
+<p>Repeaters, room servers and sensors can keep their clocks right from each other over LoRa. A node with a good clock marks its own adverts, and nodes that trust it set their clock from them. No new packet types are used.</p>
+<p>Companion radios do not take part.</p>
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>What it needs</th>
+<th>Passes time on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source</strong></td>
+<td>A GPS fix, an NTP server (<a href="#ntp-room-server">ESP32 room server</a> or <a href="#ntp-observer-firmware">observer firmware</a>), or <code>set timesync.time</code></td>
+<td>Yes, at stratum 1</td>
+</tr>
+<tr>
+<td><strong>Relay</strong></td>
+<td>A trust list and <code>set timesync.relay on</code></td>
+<td>While it has heard a trusted source in the last 3 hours, at its source's stratum + 1</td>
+</tr>
+<tr>
+<td><strong>Listener</strong></td>
+<td>A trust list (the default role)</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Stratum is the number of hops from the real time source. It must be below 8 for a node to accept it.</p>
+<p><strong>Nobody is trusted until you say so</strong>, so a freshly flashed node changes nothing about its clock from the mesh.</p>
+<p>A node with more than one of its own uses the best one: <strong>GPS, then NTP, then <code>set timesync.time</code></strong>. While GPS has the clock, the room server leaves NTP off and <code>set timesync.time</code> is refused. While NTP has it, <code>set timesync.time</code> is refused too. GPS keeps the clock for an hour after its last good fix.</p>
+<h2 id="setup">Setup</h2>
+<p>Commands are entered over the USB serial console or as admin over the mesh.</p>
+<ol>
+<li>On the <strong>source</strong>, get its public key:
+   <code>get public.key</code>
+   With GPS or NTP there is nothing else to set. Without either, set its clock:
+   <code>set timesync.time 1767225600</code></li>
+<li>On each <strong>relay</strong>, trust the node one hop closer to the source, then enable relaying:
+   <code>set timesync.trust &lt;that node's public key&gt;
+   set timesync.relay on</code></li>
+<li>On each <strong>listener</strong>, set the same trust entry. Leave relaying off.</li>
+</ol>
+<p>A node only takes time from a trusted node it hears <strong>directly</strong> (zero-hop). Relays carry it further.</p>
+<p>Check the result with <code>timesync</code> (see <a href="#reading-the-status">Reading the status</a>).</p>
+<p>The first update arrives with the source's next zero-hop advert. Run <code>advert.zerohop</code> on the source to avoid waiting.</p>
+<h2 id="reading-the-status">Reading the status</h2>
+<p>Run <code>timesync</code> over USB, or as admin over the mesh, to see whether a relay or listener is following a time source or freewheeling:</p>
+<pre><code>TimeSync: on, relay: on, own clock: none, trust: 1
+Stratum: 2, interval: 60m
+Last: A1B2C3D4 +12s, 340s ago
+Adj: 3
+</code></pre>
+<p><code>Stratum</code> is the line to read:</p>
+<table>
+<thead>
+<tr>
+<th>Stratum</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>The node has its own source (GPS, NTP or a set time)</td>
+</tr>
+<tr>
+<td><code>2</code> or higher</td>
+<td>It heard a trusted source in the last 3 hours, this many steps from real time</td>
+</tr>
+<tr>
+<td><code>freewheeling</code></td>
+<td>Nothing trusted heard in 3 hours, or nothing since reboot</td>
+</tr>
+</tbody>
+</table>
+<p>The other lines:</p>
+<ul>
+<li><code>own clock</code> is <code>gps</code>, <code>ntp</code> or <code>feed</code> (set with <code>set timesync.time</code>) on a source, otherwise <code>none</code>.</li>
+<li><code>Last</code> shows which node last moved the clock (the start of its public key), by how much, and how long ago.</li>
+<li><code>Adj</code> counts how many times the clock has been moved since reboot.</li>
+</ul>
+<p><code>Last</code> and <code>Adj</code> only count actual changes. A synced node whose clock is already within 2 seconds can show <code>Last: -none-</code>, so go by <code>Stratum</code>. The status does not say how long ago the source was last heard, only that it was within 3 hours.</p>
+<p>Companion radios do not take part in time sync, so they show nothing about it. From a companion, log in to a relay as admin and run <code>timesync</code>.</p>
+<h2 id="when-the-clock-changes">When the clock changes</h2>
+<p>A trusted neighbour's advert is used when all of these hold:</p>
+<ul>
+<li>Time sync is on, and this node has no GPS, NTP or manual time of its own. Its own source always wins.</li>
+<li>The advert was heard zero-hop: not flooded, relayed or shared from an app.</li>
+<li>The sender is a repeater, room server or sensor advertising a good clock, and is on the trust list.</li>
+<li>While this node is synced, the sender's stratum is lower than its own.</li>
+<li>The time is between 2025 and 2050 and newer than the last advert from that sender.</li>
+</ul>
+<p>The clock moves, forwards or backwards, when it differs by more than 2 seconds. Accuracy is whole seconds; expect a second or two of error per hop.</p>
+<p>A node that passes time on sends a zero-hop advert a few seconds after first hearing its source, then every <code>timesync.interval</code> minutes. These adverts use airtime.</p>
+<h2 id="commands">Commands</h2>
+<p>See <a href="../cli_commands/#time-sync">Time Sync in CLI Commands</a>.</p>
+<h2 id="ntp-room-server">NTP (room server)</h2>
+<p>The room server firmware on ESP32 boards can get its time from an NTP server, and is then a stratum 1 source. nRF52 and other boards without Wi-Fi can't. It needs room server firmware <code>v1.19.0.ts2</code> or later, from the <a href="https://drmessano.github.io/MeshCore/">web flasher</a> or this fork's <a href="https://github.com/drmessano/MeshCore/releases">releases</a>. Only IPv4 is used.</p>
+<pre><code>set wifi.ssid &lt;network name&gt;
+set wifi.pwd &lt;password&gt;
+</code></pre>
+<p>That is all it needs. Wi-Fi comes on for a few seconds once an hour and is otherwise off. Check it with <code>ntp</code>:</p>
+<pre><code>Wi-Fi: mynetwork, server: pool.ntp.org
+Last reply: 340s ago
+</code></pre>
+<p><code>timesync</code> then shows <code>own clock: ntp</code>. To use another server, <code>set ntp.server &lt;name&gt;</code>. To turn NTP off, <code>set wifi.ssid none</code>.</p>
+<p><code>start ota</code> takes over the Wi-Fi, so NTP stops until the next reboot.</p>
+<h2 id="ntp-observer-firmware">NTP (observer firmware)</h2>
+<p>The <a href="https://github.com/drmessano/MeshCore/tree/observer-timesync">observer firmware</a> is a stratum 1 source while an NTP server has answered in the last 3 hours. Set up its Wi-Fi and it needs no GPS and no manual time.</p>
+<h2 id="feeding-a-source-from-a-computer">Feeding a source from a computer</h2>
+<p>A node without GPS or NTP can be fed over USB by a computer that reads the time from <strong>NMEA over serial</strong> (a GPS receiver or a clock) or from an NTP server. The computer runs <code>tools/timesync_feed.py</code> from the <a href="https://github.com/drmessano/meshcore-timesync">meshcore-timesync</a> library, which sends <code>set timesync.time</code> to the node. The node is then a stratum 1 source.</p>
+<pre><code class="language-sh">git clone https://github.com/drmessano/meshcore-timesync
+cd meshcore-timesync
+pip install pyserial
+</code></pre>
+<p>It needs Python 3.8 or later.</p>
+<h3 id="nmea-over-serial">NMEA over serial</h3>
+<p>You need two serial ports: one for the node and one for the time device. Use a USB adapter that matches the device's signal level, RS-232 or TTL.</p>
+<p>First check what the tool reads, without touching a node:</p>
+<pre><code class="language-sh">tools/timesync_feed.py --clock-port /dev/ttyUSB1 --clock-baud 9600 --dry-run --once
+</code></pre>
+<p>Then feed the node:</p>
+<pre><code class="language-sh">tools/timesync_feed.py --node /dev/ttyUSB0 --clock-port /dev/ttyUSB1 --clock-baud 9600
+</code></pre>
+<p>Port names depend on the computer, for example <code>/dev/ttyUSB0</code> on Linux, <code>/dev/cu.usbserial-0001</code> on macOS or <code>COM3</code> on Windows. The port is opened as 8N1, and <code>--clock-baud</code> defaults to 9600.</p>
+<table>
+<thead>
+<tr>
+<th><code>--format</code></th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rmc</code> (default)</td>
+<td>NMEA RMC, only while its status is <code>A</code> (receiver locked)</td>
+</tr>
+<tr>
+<td><code>zda</code></td>
+<td>NMEA ZDA. It has no lock flag, so a device that lost its reference is still believed</td>
+</tr>
+<tr>
+<td><code>nmea</code></td>
+<td>Either of the two</td>
+</tr>
+<tr>
+<td><code>strptime</code></td>
+<td>Another text format, given with <code>--strptime-format</code>, in UTC</td>
+</tr>
+</tbody>
+</table>
+<p>Prefer RMC if the device can send it. Lines with a bad NMEA checksum are ignored.</p>
+<h3 id="from-an-ntp-server">From an NTP server</h3>
+<pre><code class="language-sh">tools/timesync_feed.py --node /dev/ttyUSB0 --ntp pool.ntp.org
+</code></pre>
+<h3 id="fine-tuning">Fine tuning</h3>
+<p>A serial line starts some time after the second it states, often a few hundred milliseconds. To measure that delay against an NTP server:</p>
+<pre><code class="language-sh">tools/timesync_feed.py --clock-port /dev/ttyUSB1 --calibrate-ntp pool.ntp.org
+</code></pre>
+<p>It prints the <code>--line-offset-ms</code> value to add from then on. The node counts whole seconds, so this matters only when the delay is large.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--interval</code></td>
+<td>Seconds between updates: 900 by default, under 3600</td>
+</tr>
+<tr>
+<td><code>--line-offset-ms</code></td>
+<td>Delay of the serial line after the time it states</td>
+</tr>
+<tr>
+<td><code>--mark</code></td>
+<td>Which byte of the line marks the time: <code>first</code> (default) or <code>last</code></td>
+</tr>
+<tr>
+<td><code>--latency-ms</code></td>
+<td>Delay between sending the command and the node applying it</td>
+</tr>
+<tr>
+<td><code>--once</code></td>
+<td>Set the time once and exit</td>
+</tr>
+</tbody>
+</table>
+<p><code>--help</code> lists them all.</p>
+<h3 id="keeping-it-running">Keeping it running</h3>
+<p>The tool runs until stopped and logs each update. A failed update is logged and tried again at the next interval. If a USB adapter is unplugged, restart the tool. The node stops acting as a source an hour after the last update.</p>
+<p>One copy feeds one node. Only one program can read a serial time device, so feed other nodes from NTP, or let them follow the first node over LoRa.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>A compromised relay can feed any time to the nodes that trust it. There is no second-source confirmation.</li>
+<li>A trust entry shorter than a whole key is matched on 4-8 bytes. Give the whole key where it matters.</li>
+<li>If a source's clock ran ahead and was corrected back, its adverts look like replays until its time passes the remembered one, or the listener reboots.</li>
+<li>Replay protection is held in memory. After a reboot, an old recorded advert is accepted once.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.action.edit", "content.code.copy", "search.highlight", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

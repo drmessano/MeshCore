@@ -1,0 +1,5077 @@
+{
+ "staticPath": ".",
+ "role": {
+  "repeater": {
+   "icon": "cell_tower",
+   "title": "Repeater"
+  },
+  "roomServer": {
+   "icon": "forum",
+   "title": "Room Server"
+  }
+ },
+ "notice": {},
+ "maker": {},
+ "device": [
+  {
+   "name": "Ebyte EoRa-S3",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Ebyte_EoRa-S3_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Ebyte_EoRa-S3_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Ebyte_EoRa-S3_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Ebyte_EoRa-S3_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Ebyte_EoRa-S3_Repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Ebyte_EoRa-S3_Repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Ebyte_EoRa-S3_Repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Ebyte_EoRa-S3_Repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Ebyte_EoRa-S3_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Ebyte_EoRa-S3_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Ebyte_EoRa-S3_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Ebyte_EoRa-S3_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "GAT562 30S Mesh Kit",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/GAT562_30S_Mesh_Kit_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "GAT562_30S_Mesh_Kit_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/GAT562_30S_Mesh_Kit_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "GAT562_30S_Mesh_Kit_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/GAT562_30S_Mesh_Kit_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "GAT562_30S_Mesh_Kit_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/GAT562_30S_Mesh_Kit_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "GAT562_30S_Mesh_Kit_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "GAT562 Mesh EVB Pro",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/GAT562_Mesh_EVB_Pro_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "GAT562_Mesh_EVB_Pro_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/GAT562_Mesh_EVB_Pro_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "GAT562_Mesh_EVB_Pro_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/GAT562_Mesh_EVB_Pro_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "GAT562_Mesh_EVB_Pro_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/GAT562_Mesh_EVB_Pro_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "GAT562_Mesh_EVB_Pro_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "GAT562 Mesh Tracker Pro",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/GAT562_Mesh_Tracker_Pro_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "GAT562_Mesh_Tracker_Pro_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/GAT562_Mesh_Tracker_Pro_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "GAT562_Mesh_Tracker_Pro_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/GAT562_Mesh_Tracker_Pro_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "GAT562_Mesh_Tracker_Pro_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/GAT562_Mesh_Tracker_Pro_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "GAT562_Mesh_Tracker_Pro_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Generic E22 sx1262",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Generic_E22_sx1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Generic_E22_sx1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Generic_E22_sx1262_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Generic_E22_sx1262_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Generic E22 sx1268",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Generic_E22_sx1268_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Generic_E22_sx1268_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Generic_E22_sx1268_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Generic_E22_sx1268_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec ct62",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_ct62_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_ct62_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_ct62_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_ct62_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec E213",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Heltec_E213_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Heltec_E213_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Heltec_E213_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Heltec_E213_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_E213_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_E213_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_E213_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_E213_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_E213_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_E213_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_E213_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_E213_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec E290",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Heltec_E290_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Heltec_E290_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Heltec_E290_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Heltec_E290_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_E290_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_E290_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_E290_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_E290_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_E290_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_E290_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_E290_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_E290_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec mesh solar",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_mesh_solar_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_mesh_solar_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_mesh_solar_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_mesh_solar_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_mesh_solar_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_mesh_solar_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_mesh_solar_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_mesh_solar_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec meshpocket v2",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/heltec_meshpocket_v2_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "heltec_meshpocket_v2_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_meshpocket_v2_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "heltec_meshpocket_v2_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/heltec_meshpocket_v2_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "heltec_meshpocket_v2_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_meshpocket_v2_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "heltec_meshpocket_v2_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec rc32",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "heltec_rc32_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "heltec_rc32_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "heltec_rc32_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "heltec_rc32_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_rc32_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_rc32_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_rc32_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_rc32_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_rc32_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_rc32_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_rc32_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_rc32_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec rc32 without display",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "heltec_rc32_without_display_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "heltec_rc32_without_display_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "heltec_rc32_without_display_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "heltec_rc32_without_display_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_rc32_without_display_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_rc32_without_display_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_rc32_without_display_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_rc32_without_display_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_rc32_without_display_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_rc32_without_display_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_rc32_without_display_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_rc32_without_display_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec rc52",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/heltec_rc52_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "heltec_rc52_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_rc52_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "heltec_rc52_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/heltec_rc52_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "heltec_rc52_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_rc52_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "heltec_rc52_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec rc52 without display",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/heltec_rc52_without_display_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "heltec_rc52_without_display_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_rc52_without_display_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "heltec_rc52_without_display_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/heltec_rc52_without_display_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "heltec_rc52_without_display_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_rc52_without_display_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "heltec_rc52_without_display_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec t096",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_t096_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_t096_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_t096_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_t096_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_t096_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_t096_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_t096_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_t096_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec t1",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_t1_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_t1_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_t1_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_t1_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_t1_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_t1_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_t1_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_t1_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec t114",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_t114_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_t114_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_t114_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_t114_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_t114_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_t114_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_t114_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_t114_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec t114 without display",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_t114_without_display_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_t114_without_display_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_t114_without_display_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_t114_without_display_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_t114_without_display_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_t114_without_display_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_t114_without_display_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_t114_without_display_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec T190",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Heltec_T190_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Heltec_T190_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Heltec_T190_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Heltec_T190_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec tower v2",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_tower_v2_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_tower_v2_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_tower_v2_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_tower_v2_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Heltec_tower_v2_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Heltec_tower_v2_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_tower_v2_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Heltec_tower_v2_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec tracker v1 1",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "heltec_tracker_v1_1_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "heltec_tracker_v1_1_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "heltec_tracker_v1_1_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "heltec_tracker_v1_1_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec tracker v2",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "heltec_tracker_v2_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "heltec_tracker_v2_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "heltec_tracker_v2_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "heltec_tracker_v2_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_tracker_v2_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_tracker_v2_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_tracker_v2_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_tracker_v2_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_tracker_v2_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_tracker_v2_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_tracker_v2_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_tracker_v2_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec v2",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Heltec_v2_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Heltec_v2_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Heltec_v2_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Heltec_v2_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_v2_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_v2_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_v2_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_v2_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_v2_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_v2_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_v2_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_v2_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec v3",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Heltec_v3_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Heltec_v3_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Heltec_v3_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Heltec_v3_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_v3_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_v3_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_v3_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_v3_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_v3_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_v3_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_v3_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_v3_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec v4",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "heltec_v4_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "heltec_v4_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "heltec_v4_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "heltec_v4_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_v4_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_v4_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_v4_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_v4_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_v4_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_v4_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_v4_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_v4_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec v4 expansionkit",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "heltec_v4_expansionkit_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "heltec_v4_expansionkit_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "heltec_v4_expansionkit_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "heltec_v4_expansionkit_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_v4_expansionkit_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_v4_expansionkit_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_v4_expansionkit_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_v4_expansionkit_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec v4 r8",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "heltec_v4_r8_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "heltec_v4_r8_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "heltec_v4_r8_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "heltec_v4_r8_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_v4_r8_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_v4_r8_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_v4_r8_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_v4_r8_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_v4_r8_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_v4_r8_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_v4_r8_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_v4_r8_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec v4 r8 tft",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "heltec_v4_r8_tft_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "heltec_v4_r8_tft_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "heltec_v4_r8_tft_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "heltec_v4_r8_tft_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_v4_r8_tft_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_v4_r8_tft_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_v4_r8_tft_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_v4_r8_tft_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_v4_r8_tft_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_v4_r8_tft_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_v4_r8_tft_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_v4_r8_tft_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec v4 r8 tft portrait",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "heltec_v4_r8_tft_portrait_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "heltec_v4_r8_tft_portrait_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "heltec_v4_r8_tft_portrait_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "heltec_v4_r8_tft_portrait_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "heltec v4 tft",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "heltec_v4_tft_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "heltec_v4_tft_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "heltec_v4_tft_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "heltec_v4_tft_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_v4_tft_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_v4_tft_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_v4_tft_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_v4_tft_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/heltec_v4_tft_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "heltec_v4_tft_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/heltec_v4_tft_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "heltec_v4_tft_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec Wireless Paper",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Heltec_Wireless_Paper_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Heltec_Wireless_Paper_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Heltec_Wireless_Paper_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Heltec_Wireless_Paper_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_Wireless_Paper_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_Wireless_Paper_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_Wireless_Paper_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_Wireless_Paper_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_Wireless_Paper_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_Wireless_Paper_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_Wireless_Paper_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_Wireless_Paper_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec Wireless Tracker",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Heltec_Wireless_Tracker_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Heltec_Wireless_Tracker_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Heltec_Wireless_Tracker_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Heltec_Wireless_Tracker_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_Wireless_Tracker_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_Wireless_Tracker_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_Wireless_Tracker_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_Wireless_Tracker_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_Wireless_Tracker_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_Wireless_Tracker_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_Wireless_Tracker_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_Wireless_Tracker_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heltec WSL3",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Heltec_WSL3_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Heltec_WSL3_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Heltec_WSL3_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Heltec_WSL3_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_WSL3_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_WSL3_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_WSL3_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_WSL3_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Heltec_WSL3_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Heltec_WSL3_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Heltec_WSL3_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Heltec_WSL3_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ikoka handheld nrf e22 30dbm",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_handheld_nrf_e22_30dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_handheld_nrf_e22_30dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_handheld_nrf_e22_30dbm_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_handheld_nrf_e22_30dbm_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_handheld_nrf_e22_30dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_handheld_nrf_e22_30dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_handheld_nrf_e22_30dbm_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_handheld_nrf_e22_30dbm_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ikoka nano nrf 22dbm",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_nano_nrf_22dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_nano_nrf_22dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_nano_nrf_22dbm_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_nano_nrf_22dbm_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_nano_nrf_22dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_nano_nrf_22dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_nano_nrf_22dbm_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_nano_nrf_22dbm_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ikoka nano nrf 30dbm",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_nano_nrf_30dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_nano_nrf_30dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_nano_nrf_30dbm_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_nano_nrf_30dbm_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_nano_nrf_30dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_nano_nrf_30dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_nano_nrf_30dbm_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_nano_nrf_30dbm_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ikoka nano nrf 33dbm",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_nano_nrf_33dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_nano_nrf_33dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_nano_nrf_33dbm_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_nano_nrf_33dbm_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_nano_nrf_33dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_nano_nrf_33dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_nano_nrf_33dbm_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_nano_nrf_33dbm_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ikoka stick nrf 22dbm",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_stick_nrf_22dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_stick_nrf_22dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_stick_nrf_22dbm_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_stick_nrf_22dbm_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_stick_nrf_22dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_stick_nrf_22dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_stick_nrf_22dbm_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_stick_nrf_22dbm_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ikoka stick nrf 30dbm",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_stick_nrf_30dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_stick_nrf_30dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_stick_nrf_30dbm_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_stick_nrf_30dbm_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_stick_nrf_30dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_stick_nrf_30dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_stick_nrf_30dbm_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_stick_nrf_30dbm_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ikoka stick nrf 33dbm",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_stick_nrf_33dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_stick_nrf_33dbm_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_stick_nrf_33dbm_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_stick_nrf_33dbm_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ikoka_stick_nrf_33dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ikoka_stick_nrf_33dbm_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ikoka_stick_nrf_33dbm_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ikoka_stick_nrf_33dbm_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "KeepteenLT1",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/KeepteenLT1_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "KeepteenLT1_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/KeepteenLT1_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "KeepteenLT1_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/KeepteenLT1_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "KeepteenLT1_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/KeepteenLT1_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "KeepteenLT1_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "LilyGo T-Echo",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/LilyGo_T-Echo_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "LilyGo_T-Echo_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_T-Echo_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "LilyGo_T-Echo_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/LilyGo_T-Echo_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "LilyGo_T-Echo_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_T-Echo_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "LilyGo_T-Echo_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "LilyGo T-Echo-Lite",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/LilyGo_T-Echo-Lite_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "LilyGo_T-Echo-Lite_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_T-Echo-Lite_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "LilyGo_T-Echo-Lite_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/LilyGo_T-Echo-Lite_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "LilyGo_T-Echo-Lite_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_T-Echo-Lite_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "LilyGo_T-Echo-Lite_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "LilyGo T3 STM32",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/LilyGo_T3_STM32_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_T3_STM32_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/LilyGo_T3_STM32_repeater-v1.19.0.ts3-4fbd7b3.hex",
+         "title": "LilyGo_T3_STM32_repeater-v1.19.0.ts3-4fbd7b3.hex"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "LilyGo T3S3 sx1262",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "LilyGo_T3S3_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/LilyGo_T3S3_sx1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "LilyGo_T3S3_sx1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_T3S3_sx1262_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_T3S3_sx1262_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/LilyGo_T3S3_sx1262_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "LilyGo_T3S3_sx1262_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_T3S3_sx1262_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_T3S3_sx1262_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "LilyGo T3S3 sx1276",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "LilyGo_T3S3_sx1276_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "LilyGo_T3S3_sx1276_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "LilyGo_T3S3_sx1276_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "LilyGo_T3S3_sx1276_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/LilyGo_T3S3_sx1276_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "LilyGo_T3S3_sx1276_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_T3S3_sx1276_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_T3S3_sx1276_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/LilyGo_T3S3_sx1276_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "LilyGo_T3S3_sx1276_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_T3S3_sx1276_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_T3S3_sx1276_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "LilyGo TBeam 1W",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "LilyGo_TBeam_1W_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "LilyGo_TBeam_1W_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "LilyGo_TBeam_1W_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "LilyGo_TBeam_1W_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/LilyGo_TBeam_1W_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "LilyGo_TBeam_1W_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_TBeam_1W_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_TBeam_1W_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/LilyGo_TBeam_1W_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "LilyGo_TBeam_1W_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_TBeam_1W_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_TBeam_1W_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "LilyGo TETH Elite sx1262",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "LilyGo_TETH_Elite_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "LilyGo_TETH_Elite_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "LilyGo_TETH_Elite_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "LilyGo_TETH_Elite_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/LilyGo_TETH_Elite_sx1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "LilyGo_TETH_Elite_sx1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_TETH_Elite_sx1262_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_TETH_Elite_sx1262_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/LilyGo_TETH_Elite_sx1262_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "LilyGo_TETH_Elite_sx1262_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_TETH_Elite_sx1262_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_TETH_Elite_sx1262_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "LilyGo TLora V2 1 1 6",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/LilyGo_TLora_V2_1_1_6_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "LilyGo_TLora_V2_1_1_6_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_TLora_V2_1_1_6_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_TLora_V2_1_1_6_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/LilyGo_TLora_V2_1_1_6_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "LilyGo_TLora_V2_1_1_6_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/LilyGo_TLora_V2_1_1_6_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "LilyGo_TLora_V2_1_1_6_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "M5Stack Unit C6L",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/M5Stack_Unit_C6L_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "M5Stack_Unit_C6L_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/M5Stack_Unit_C6L_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "M5Stack_Unit_C6L_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/M5Stack_Unit_C6L_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "M5Stack_Unit_C6L_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/M5Stack_Unit_C6L_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "M5Stack_Unit_C6L_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Mesh pocket",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Mesh_pocket_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Mesh_pocket_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Mesh_pocket_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Mesh_pocket_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Mesh_pocket_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Mesh_pocket_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Mesh_pocket_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Mesh_pocket_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Meshadventurer sx1262",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Meshadventurer_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Meshadventurer_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Meshadventurer_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Meshadventurer_sx1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     },
+     "notice": "<p>First install on this board: tick <b>Erase device</b>.</p>"
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Meshadventurer_sx1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Meshadventurer_sx1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Meshadventurer_sx1262_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Meshadventurer_sx1262_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Meshadventurer_sx1262_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Meshadventurer_sx1262_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Meshadventurer_sx1262_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Meshadventurer_sx1262_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Meshadventurer sx1268",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Meshadventurer_sx1268_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Meshadventurer_sx1268_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Meshadventurer_sx1268_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Meshadventurer_sx1268_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     },
+     "notice": "<p>First install on this board: tick <b>Erase device</b>.</p>"
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Meshadventurer_sx1268_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Meshadventurer_sx1268_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Meshadventurer_sx1268_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Meshadventurer_sx1268_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Meshadventurer_sx1268_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Meshadventurer_sx1268_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Meshadventurer_sx1268_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Meshadventurer_sx1268_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "meshnology w12",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "meshnology_w12_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "meshnology_w12_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "meshnology_w12_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "meshnology_w12_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/meshnology_w12_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "meshnology_w12_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/meshnology_w12_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "meshnology_w12_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/meshnology_w12_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "meshnology_w12_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/meshnology_w12_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "meshnology_w12_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Minewsemi me25ls01",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Minewsemi_me25ls01_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Minewsemi_me25ls01_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Minewsemi_me25ls01_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Minewsemi_me25ls01_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Minewsemi_me25ls01_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Minewsemi_me25ls01_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Minewsemi_me25ls01_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Minewsemi_me25ls01_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "muzi base duo",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/muzi_base_duo_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "muzi_base_duo_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/muzi_base_duo_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "muzi_base_duo_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/muzi_base_duo_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "muzi_base_duo_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/muzi_base_duo_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "muzi_base_duo_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "muzi base uno",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/muzi_base_uno_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "muzi_base_uno_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/muzi_base_uno_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "muzi_base_uno_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/muzi_base_uno_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "muzi_base_uno_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/muzi_base_uno_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "muzi_base_uno_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Nano G2 Ultra",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Nano_G2_Ultra_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Nano_G2_Ultra_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Nano_G2_Ultra_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Nano_G2_Ultra_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Nano_G2_Ultra_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Nano_G2_Ultra_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Nano_G2_Ultra_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Nano_G2_Ultra_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "nibble screen connect",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "nibble_screen_connect_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "nibble_screen_connect_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "nibble_screen_connect_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "nibble_screen_connect_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     },
+     "notice": "<p>First install on this board: tick <b>Erase device</b>.</p>"
+    }
+   ]
+  },
+  {
+   "name": "nibble zero connect",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "nibble_zero_connect_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "nibble_zero_connect_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "nibble_zero_connect_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "nibble_zero_connect_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     },
+     "notice": "<p>First install on this board: tick <b>Erase device</b>.</p>"
+    }
+   ]
+  },
+  {
+   "name": "nucleo wl55jc",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/nucleo_wl55jc_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "nucleo_wl55jc_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/nucleo_wl55jc_repeater-v1.19.0.ts3-4fbd7b3.hex",
+         "title": "nucleo_wl55jc_repeater-v1.19.0.ts3-4fbd7b3.hex"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/nucleo_wl55jc_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "nucleo_wl55jc_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/nucleo_wl55jc_room_server-v1.19.0.ts3-4fbd7b3.hex",
+         "title": "nucleo_wl55jc_room_server-v1.19.0.ts3-4fbd7b3.hex"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pico2W",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Pico2W_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Pico2W_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/Pico2W_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Pico2W_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Pico2W_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Pico2W_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/Pico2W_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Pico2W_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "PicoW",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/PicoW_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "PicoW_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/PicoW_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "PicoW_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/PicoW_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "PicoW_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/PicoW_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "PicoW_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ProMicro",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ProMicro_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ProMicro_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ProMicro_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ProMicro_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ProMicro_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ProMicro_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ProMicro_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ProMicro_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "R1Neo",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/R1Neo_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "R1Neo_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/R1Neo_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "R1Neo_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/R1Neo_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "R1Neo_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/R1Neo_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "R1Neo_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "RAK 11310",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/RAK_11310_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "RAK_11310_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/RAK_11310_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "RAK_11310_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/RAK_11310_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "RAK_11310_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/RAK_11310_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "RAK_11310_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "RAK 3112",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "RAK_3112_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "RAK_3112_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "RAK_3112_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "RAK_3112_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/RAK_3112_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "RAK_3112_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/RAK_3112_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "RAK_3112_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/RAK_3112_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "RAK_3112_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/RAK_3112_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "RAK_3112_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "RAK 3401",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/RAK_3401_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "RAK_3401_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/RAK_3401_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "RAK_3401_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/RAK_3401_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "RAK_3401_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/RAK_3401_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "RAK_3401_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "RAK 3x72",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/RAK_3x72_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "RAK_3x72_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/RAK_3x72_repeater-v1.19.0.ts3-4fbd7b3.hex",
+         "title": "RAK_3x72_repeater-v1.19.0.ts3-4fbd7b3.hex"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "RAK 4631",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/RAK_4631_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "RAK_4631_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/RAK_4631_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "RAK_4631_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/RAK_4631_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "RAK_4631_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/RAK_4631_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "RAK_4631_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "SenseCap Solar",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/SenseCap_Solar_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "SenseCap_Solar_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/SenseCap_Solar_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "SenseCap_Solar_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/SenseCap_Solar_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "SenseCap_Solar_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/SenseCap_Solar_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "SenseCap_Solar_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Station G2",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Station_G2_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Station_G2_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Station_G2_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Station_G2_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Station_G2_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Station_G2_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Station_G2_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Station_G2_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Station_G2_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Station_G2_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Station_G2_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Station_G2_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Station G2 logging",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Station_G2_logging_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Station_G2_logging_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Station_G2_logging_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Station_G2_logging_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Station G3 ESP32",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Station_G3_ESP32_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Station_G3_ESP32_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Station_G3_ESP32_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Station_G3_ESP32_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Station_G3_ESP32_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Station_G3_ESP32_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Station_G3_ESP32_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Station_G3_ESP32_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Station_G3_ESP32_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Station_G3_ESP32_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Station_G3_ESP32_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Station_G3_ESP32_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Station G3 ESP32 logging",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Station_G3_ESP32_logging_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Station_G3_ESP32_logging_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Station_G3_ESP32_logging_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Station_G3_ESP32_logging_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Station G3 ESP32 r2",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Station_G3_ESP32_r2_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Station_G3_ESP32_r2_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Station_G3_ESP32_r2_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Station_G3_ESP32_r2_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "T Beam S3 Supreme SX1262",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "T_Beam_S3_Supreme_SX1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "T_Beam_S3_Supreme_SX1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "T_Beam_S3_Supreme_SX1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "T_Beam_S3_Supreme_SX1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/T_Beam_S3_Supreme_SX1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "T_Beam_S3_Supreme_SX1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/T_Beam_S3_Supreme_SX1262_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "T_Beam_S3_Supreme_SX1262_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/T_Beam_S3_Supreme_SX1262_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "T_Beam_S3_Supreme_SX1262_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/T_Beam_S3_Supreme_SX1262_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "T_Beam_S3_Supreme_SX1262_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Tbeam SX1262",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Tbeam_SX1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Tbeam_SX1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Tbeam_SX1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Tbeam_SX1262_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Tbeam_SX1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Tbeam_SX1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Tbeam_SX1262_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Tbeam_SX1262_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Tbeam_SX1262_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Tbeam_SX1262_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Tbeam_SX1262_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Tbeam_SX1262_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Tbeam SX1276",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Tbeam_SX1276_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Tbeam_SX1276_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Tbeam_SX1276_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Tbeam_SX1276_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Tbeam_SX1276_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Tbeam_SX1276_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Tbeam_SX1276_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Tbeam_SX1276_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Tbeam_SX1276_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Tbeam_SX1276_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Tbeam_SX1276_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Tbeam_SX1276_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Tenstar C3 sx1262",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Tenstar_C3_sx1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Tenstar_C3_sx1262_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Tenstar_C3_sx1262_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Tenstar_C3_sx1262_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Tenstar C3 sx1268",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Tenstar_C3_sx1268_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Tenstar_C3_sx1268_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Tenstar_C3_sx1268_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Tenstar_C3_sx1268_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ThinkNode M1",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ThinkNode_M1_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ThinkNode_M1_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M1_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ThinkNode_M1_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ThinkNode_M1_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ThinkNode_M1_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M1_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ThinkNode_M1_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ThinkNode M2",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "ThinkNode_M2_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "ThinkNode_M2_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "ThinkNode_M2_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "ThinkNode_M2_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     },
+     "notice": "<p>First install on this board: tick <b>Erase device</b>.</p>"
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/ThinkNode_M2_Repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "ThinkNode_M2_Repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M2_Repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "ThinkNode_M2_Repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/ThinkNode_M2_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "ThinkNode_M2_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M2_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "ThinkNode_M2_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ThinkNode M4",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ThinkNode_M4_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ThinkNode_M4_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M4_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ThinkNode_M4_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ThinkNode_M4_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ThinkNode_M4_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M4_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ThinkNode_M4_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ThinkNode M5",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "ThinkNode_M5_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "ThinkNode_M5_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "ThinkNode_M5_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "ThinkNode_M5_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     },
+     "notice": "<p>First install on this board: tick <b>Erase device</b>.</p>"
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/ThinkNode_M5_Repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "ThinkNode_M5_Repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M5_Repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "ThinkNode_M5_Repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/ThinkNode_M5_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "ThinkNode_M5_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M5_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "ThinkNode_M5_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ThinkNode M6",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ThinkNode_M6_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ThinkNode_M6_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M6_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ThinkNode_M6_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ThinkNode_M6_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ThinkNode_M6_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M6_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ThinkNode_M6_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ThinkNode M7",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "ThinkNode_M7_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "ThinkNode_M7_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "ThinkNode_M7_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "ThinkNode_M7_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/ThinkNode_M7_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "ThinkNode_M7_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M7_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "ThinkNode_M7_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/ThinkNode_M7_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "ThinkNode_M7_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M7_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "ThinkNode_M7_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ThinkNode M8",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ThinkNode_M8_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ThinkNode_M8_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M8_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ThinkNode_M8_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/ThinkNode_M8_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "ThinkNode_M8_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/ThinkNode_M8_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "ThinkNode_M8_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "ThinkNode M9",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "ThinkNode_M9_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "ThinkNode_M9_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "ThinkNode_M9_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "ThinkNode_M9_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Tiny Relay",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Tiny_Relay_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Tiny_Relay_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/Tiny_Relay_repeater-v1.19.0.ts3-4fbd7b3.hex",
+         "title": "Tiny_Relay_repeater-v1.19.0.ts3-4fbd7b3.hex"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "waveshare rp2040 lora",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/waveshare_rp2040_lora_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "waveshare_rp2040_lora_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/waveshare_rp2040_lora_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "waveshare_rp2040_lora_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/waveshare_rp2040_lora_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "waveshare_rp2040_lora_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/waveshare_rp2040_lora_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "waveshare_rp2040_lora_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Waveshare S3 LR1121",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Waveshare_S3_LR1121_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Waveshare_S3_LR1121_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Waveshare_S3_LR1121_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Waveshare_S3_LR1121_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Waveshare_S3_LR1121_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Waveshare_S3_LR1121_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Waveshare_S3_LR1121_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Waveshare_S3_LR1121_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Waveshare_S3_LR1121_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Waveshare_S3_LR1121_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Waveshare_S3_LR1121_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Waveshare_S3_LR1121_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "wio wm1110",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/wio_wm1110_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "wio_wm1110_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/wio_wm1110_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "wio_wm1110_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "wio-e5",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/wio-e5_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "wio-e5_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/wio-e5_repeater-v1.19.0.ts3-4fbd7b3.hex",
+         "title": "wio-e5_repeater-v1.19.0.ts3-4fbd7b3.hex"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "wio-e5-mini",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/wio-e5-mini_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "wio-e5-mini_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/wio-e5-mini_repeater-v1.19.0.ts3-4fbd7b3.hex",
+         "title": "wio-e5-mini_repeater-v1.19.0.ts3-4fbd7b3.hex"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "WioTrackerL1",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/WioTrackerL1_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "WioTrackerL1_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/WioTrackerL1_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "WioTrackerL1_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/WioTrackerL1_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "WioTrackerL1_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/WioTrackerL1_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "WioTrackerL1_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "WioTrackerL1-1W",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/WioTrackerL1-1W_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "WioTrackerL1-1W_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/WioTrackerL1-1W_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "WioTrackerL1-1W_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/WioTrackerL1-1W_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "WioTrackerL1-1W_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/WioTrackerL1-1W_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "WioTrackerL1-1W_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "WioTrackerL1Eink",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/WioTrackerL1Eink_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "WioTrackerL1Eink_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/WioTrackerL1Eink_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "WioTrackerL1Eink_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Xiao C3",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Xiao_C3_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Xiao_C3_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Xiao_C3_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Xiao_C3_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Xiao_C3_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Xiao_C3_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Xiao_C3_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Xiao_C3_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Xiao nrf52",
+   "type": "nrf52",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Xiao_nrf52_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Xiao_nrf52_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Xiao_nrf52_repeater-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Xiao_nrf52_repeater-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Xiao_nrf52_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Xiao_nrf52_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Xiao_nrf52_room_server-v1.19.0.ts3-4fbd7b3.zip",
+         "title": "Xiao_nrf52_room_server-v1.19.0.ts3-4fbd7b3.zip"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Xiao rp2040",
+   "type": "noflash",
+   "firmware": [
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Xiao_rp2040_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Xiao_rp2040_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/Xiao_rp2040_repeater-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Xiao_rp2040_repeater-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "download",
+         "name": "firmware/Xiao_rp2040_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Xiao_rp2040_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        },
+        {
+         "type": "download",
+         "name": "firmware/Xiao_rp2040_room_server-v1.19.0.ts3-4fbd7b3.uf2",
+         "title": "Xiao_rp2040_room_server-v1.19.0.ts3-4fbd7b3.uf2"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Xiao S3",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Xiao_S3_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Xiao_S3_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Xiao_S3_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Xiao_S3_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Xiao_S3_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Xiao_S3_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Xiao_S3_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Xiao_S3_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Xiao_S3_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Xiao_S3_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Xiao_S3_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Xiao_S3_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Xiao S3 WIO",
+   "type": "esp32",
+   "firmware": [
+    {
+     "class": "observer",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.6": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "Xiao_S3_WIO_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin",
+         "title": "Xiao_S3_WIO_room_server_observer_mqtt-v1.19.0.6-ff2bd99-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "Xiao_S3_WIO_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin",
+         "title": "Xiao_S3_WIO_room_server_observer_mqtt-v1.19.0.6-ff2bd99.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "repeater",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Xiao_S3_WIO_repeater-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Xiao_S3_WIO_repeater-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Xiao_S3_WIO_repeater-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Xiao_S3_WIO_repeater-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "class": "timesync",
+     "role": "roomServer",
+     "version": {
+      "v1.19.0.ts3": {
+       "files": [
+        {
+         "type": "flash-wipe",
+         "name": "firmware/Xiao_S3_WIO_room_server-v1.19.0.ts3-4fbd7b3-merged.bin",
+         "title": "Xiao_S3_WIO_room_server-v1.19.0.ts3-4fbd7b3-merged.bin"
+        },
+        {
+         "type": "flash-update",
+         "name": "firmware/Xiao_S3_WIO_room_server-v1.19.0.ts3-4fbd7b3.bin",
+         "title": "Xiao_S3_WIO_room_server-v1.19.0.ts3-4fbd7b3.bin"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
