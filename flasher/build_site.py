@@ -73,6 +73,13 @@ def copy_flasher(src, site):
     index = site / 'index.html'
     edit(index, '<title>MeshCore flasher</title>', '<title>MeshCore timesync flasher (unofficial)</title>')
     edit(index, '<span>flasher</span>', '<span>timesync flasher (unofficial)</span>')
+    custom = '<button class="transparent" title="Custom Firmware">'
+    edit(index, custom, '''<a class="button transparent" title="Docs" target="_blank" rel="noopener"
+               href="https://github.com/drmessano/MeshCore/blob/main/docs/index.md">
+              <i>menu_book</i>
+              <span>Docs</span>
+            </a>
+            ''' + custom)
     # no flash-eraser files are hosted here
     edit(index, '<button @click="nrfErase"', '<button v-if="selected.device.erase" @click="nrfErase"')
 
