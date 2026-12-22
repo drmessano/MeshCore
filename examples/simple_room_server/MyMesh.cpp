@@ -787,6 +787,7 @@ static bool isShare(const mesh::Packet *packet) {
 void MyMesh::onAdvertRecv(mesh::Packet *packet, const mesh::Identity &id, uint32_t timestamp,
                           const uint8_t *app_data, size_t app_data_len) {
   mesh::Mesh::onAdvertRecv(packet, id, timestamp, app_data, app_data_len); // chain to super impl
+  timesync_node.onAdvert(packet, id, timestamp, app_data, app_data_len);
 
   // if this a zero hop advert (and not via 'Share'), add it to neighbours
   if (packet->getPathHashCount() == 0 && !isShare(packet)) {
@@ -2243,8 +2244,10 @@ bool MyMesh::startNeighborDiscover(char* reply, bool periodic) {
 }
 #endif // WITH_MQTT_NEIGHBORS
 
+#if !defined(WITH_MQTT_NEIGHBORS)  // that build has its own handler above
 void MyMesh::onAdvertRecv(mesh::Packet* packet, const mesh::Identity& id, uint32_t timestamp,
                       const uint8_t* app_data, size_t app_data_len) {
   mesh::Mesh::onAdvertRecv(packet, id, timestamp, app_data, app_data_len);
   timesync_node.onAdvert(packet, id, timestamp, app_data, app_data_len);
 }
+#endif
