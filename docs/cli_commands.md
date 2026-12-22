@@ -18,6 +18,7 @@ This document provides an overview of CLI commands that can be sent to MeshCore 
   - [Region Management](#region-management-v110)
     - [Region Examples](#region-examples)
   - [GPS](#gps-when-gps-support-is-compiled-in)
+  - [Time Sync](#time-sync)
   - [Sensors](#sensors-when-sensor-support-is-compiled-in)
   - [Bridge](#bridge-when-bridge-support-is-compiled-in)
   - [Ethernet](#ethernet-when-ethernet-support-is-compiled-in)
@@ -1185,6 +1186,75 @@ Covers serial NMEA receivers (`MicroNMEALocationProvider`).
 **Default:** `prefs`
 
 **Note:** `gps advert` command is the old format but is only accessible when a gps is attached to the unit. It has been kept for compatibility but one should prefer using `get/set` commands instead.
+
+---
+
+### Time Sync
+
+See [Time Sync](./timesync.md) for how it works and how to set it up.
+
+#### View time sync status
+**Usage:** `timesync`
+
+---
+
+#### View or change whether time sync is on
+**Usage:**
+- `get timesync`
+- `set timesync <state>`
+
+**Parameters:**
+- `state`: `on`|`off`
+
+**Default:** `on`
+
+**Note:** When on, the node accepts time from trusted neighbours and marks its adverts if it has a good clock.
+
+---
+
+#### View or change whether this node passes time on
+**Usage:**
+- `get timesync.relay`
+- `set timesync.relay <state>`
+
+**Parameters:**
+- `state`: `on`|`off`
+
+**Default:** `off`
+
+---
+
+#### View or change the trusted time sources
+**Usage:**
+- `get timesync.trust`
+- `set timesync.trust <keys>`
+
+**Parameters:**
+- `keys`: up to 8 public keys separated by commas (whole 64-character keys, or prefixes of 8-16 hex characters), or `none`
+
+**Default:** `none`
+
+---
+
+#### View or change the advert interval used to pass time on
+**Usage:**
+- `get timesync.interval`
+- `set timesync.interval <minutes>`
+
+**Parameters:**
+- `minutes`: 10-120
+
+**Default:** `60`
+
+---
+
+#### Set the time and act as a source
+**Usage:** `set timesync.time <epoch_seconds>`
+
+**Parameters:**
+- `epoch_seconds`: Unix epoch time
+
+**Note:** The node acts as a stratum 1 source for one hour after each use.
 
 ---
 
