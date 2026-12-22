@@ -2,7 +2,7 @@ name: Publish web flasher
 
 # Puts the web flasher and the firmware of both branches on the 'ota' branch (GitHub Pages):
 # main's from the newest repeater-*/room-server-* releases (drafts included), the observer
-# builds as already published there.
+# builds as already published there. The docs are rendered to /docs/.
 
 on:
   workflow_dispatch:
@@ -16,6 +16,8 @@ on:
     branches: [main]
     paths:
       - 'flasher/**'
+      - 'docs/**'
+      - 'mkdocs.yml'
       - '.github/workflows/web-flasher.yml'
 
 permissions:
@@ -67,6 +69,21 @@ jobs:
           done
           echo "$(ls releases | wc -l) files downloaded"
 
+      - name: Render the docs
+        run: |
+          pip install -q mkdocs-material
+          base="https://github.com/$GITHUB_REPOSITORY"
+          # point the upstream settings at this fork, without carrying the change in mkdocs.yml
+          sed -i -e "s|^site_url:.*|site_url: https://drmessano.github.io/MeshCore/docs/|" \
+                 -e "s|^repo_name:.*|repo_name: $GITHUB_REPOSITORY|" \
+                 -e "s|^repo_url:.*|repo_url: $base/|" mkdocs.yml
+          # the observer install guide lives on its own branch
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/observer-timesync/OBSERVER_TIMESYNC.md" |
+            sed -e "s|](MQTT_IMPLEMENTATION.md)|]($base/blob/observer-timesync/MQTT_IMPLEMENTATION.md)|g" \
+                -e "s|](docs/\([a-z0-9_]*\)\.md)|](\1.md)|g" > docs/observer_install.md
+          sed -i 's|^- \[Time Sync\](./timesync.md)$|&\n- [Observer install](./observer_install.md)|' docs/index.md
+          mkdocs build -q --site-dir docs-site
+
       - name: Build and publish the site
         shell: bash
         env:
@@ -80,6 +97,8 @@ jobs:
             base=$(git -C site rev-parse HEAD)
             rm -rf site/.git
             python3 flasher/build_site.py upstream site releases
+            rm -rf site/docs
+            cp -r docs-site site/docs
             du -sh site
             (
               cd site

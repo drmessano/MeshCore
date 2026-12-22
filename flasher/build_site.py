@@ -75,7 +75,7 @@ def copy_flasher(src, site):
     edit(index, '<span>flasher</span>', '<span>timesync flasher (unofficial)</span>')
     custom = '<button class="transparent" title="Custom Firmware">'
     edit(index, custom, '''<a class="button transparent" title="Docs" target="_blank" rel="noopener"
-               href="https://github.com/drmessano/MeshCore/blob/main/docs/index.md">
+               href="https://drmessano.github.io/MeshCore/docs/">
               <i>menu_book</i>
               <span>Docs</span>
             </a>

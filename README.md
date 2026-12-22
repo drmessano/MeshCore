@@ -2,7 +2,7 @@
 
 **[Web flasher](https://drmessano.github.io/MeshCore/)** for this fork: MeshCore with timesync, and the observer with timesync.
 
-**Docs:** [Time Sync](./docs/timesync.md) · [CLI commands](./docs/cli_commands.md) · [Observer install](https://github.com/drmessano/MeshCore/blob/observer-timesync/OBSERVER_TIMESYNC.md) · [All docs](./docs/index.md)
+**Docs:** [Time Sync](https://drmessano.github.io/MeshCore/docs/timesync/) · [CLI commands](https://drmessano.github.io/MeshCore/docs/cli_commands/) · [Observer install](https://drmessano.github.io/MeshCore/docs/observer_install/) · [All docs](https://drmessano.github.io/MeshCore/docs/)
 
 [![Repeater firmware](https://github.com/drmessano/MeshCore/actions/workflows/build-repeater-firmwares.yml/badge.svg)](https://github.com/drmessano/MeshCore/actions/workflows/build-repeater-firmwares.yml)
 [![Room server firmware](https://github.com/drmessano/MeshCore/actions/workflows/build-room-server-firmwares.yml/badge.svg)](https://github.com/drmessano/MeshCore/actions/workflows/build-room-server-firmwares.yml)
@@ -24,7 +24,7 @@ MeshCore provides the ability to create wireless mesh networks, similar to Mesht
 * Decentralized & Resilient – No central server or internet required; the network is self-healing.
 * Low Power Consumption – Ideal for battery-powered or solar-powered devices.
 * Simple to Deploy – Pre-built example applications make it easy to get started.
-* Time Sync – Repeaters, room servers and sensors keep their clocks right from trusted neighbours over LoRa. See [Time Sync](./docs/timesync.md).
+* Time Sync – Repeaters, room servers and sensors keep their clocks right from trusted neighbours over LoRa. See [Time Sync](https://drmessano.github.io/MeshCore/docs/timesync/).
 
 ## 🎯 What Can You Use MeshCore For?
 
@@ -38,7 +38,7 @@ MeshCore provides the ability to create wireless mesh networks, similar to Mesht
 
 - Watch the [MeshCore QuickStart Playlist](https://www.youtube.com/watch?v=iaFltojJrAc&list=PLshzThxhw4O4WU_iZo3NmNZOv6KMrUuF9) by The Comms Channel
 - Watch the [MeshCore Technical Presentation](https://www.youtube.com/watch?v=OwmkVkZQTf4) by Liam Cottle.
-- Read through our [Frequently Asked Questions](./docs/faq.md) and [Documentation](./docs/index.md), including [Time Sync](./docs/timesync.md).
+- Read through our [Frequently Asked Questions](https://drmessano.github.io/MeshCore/docs/faq/) and [Documentation](https://drmessano.github.io/MeshCore/docs/), including [Time Sync](https://drmessano.github.io/MeshCore/docs/timesync/).
 - Flash the MeshCore firmware on a supported device.
 - Connect with a supported client.
 
@@ -49,7 +49,7 @@ For developers:
 - For the LilyGO T3 STM32, see the [board build and flashing guide](./variants/lilygo_t3_stm32/README.md).
 - See the example applications you can modify and run:
   - [Companion Radio](./examples/companion_radio) - For use with an external chat app, over BLE, USB or Wi-Fi.
-  - [KISS Modem](./examples/kiss_modem) - Serial KISS protocol bridge for host applications. ([protocol docs](./docs/kiss_modem_protocol.md))
+  - [KISS Modem](./examples/kiss_modem) - Serial KISS protocol bridge for host applications. ([protocol docs](https://drmessano.github.io/MeshCore/docs/kiss_modem_protocol/))
   - [Simple Repeater](./examples/simple_repeater) - Extends network coverage by relaying messages.
   - [Simple Room Server](./examples/simple_room_server) - A simple BBS server for shared Posts.
   - [Simple Secure Chat](./examples/simple_secure_chat) - Secure terminal based text communication between devices.
