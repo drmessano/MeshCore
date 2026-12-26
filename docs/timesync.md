@@ -1,0 +1,167 @@
+# Time Sync
+
+Repeaters, room servers and sensors can keep their clocks right from each other over LoRa. A node with a good clock marks its own adverts, and nodes that trust it set their clock from them. No new packet types are used.
+
+Companion radios do not take part.
+
+## Roles
+
+| Role | What it needs | Passes time on |
+|---|---|---|
+| **Source** | A GPS fix, or `set timesync.time` (by hand or [from a computer](#feeding-a-source-from-a-computer)) | Yes, at stratum 1 |
+| **Relay** | A trust list and `set timesync.relay on` | While it has heard a trusted source in the last 3 hours, at its source's stratum + 1 |
+| **Listener** | A trust list (the default role) | No |
+
+Stratum is the number of hops from the real time source. It must be below 8 for a node to accept it.
+
+**Nobody is trusted until you say so**, so a freshly flashed node changes nothing about its clock from the mesh.
+
+While GPS has the clock, `set timesync.time` is refused. GPS keeps the clock for an hour after its last good fix.
+
+## Setup
+
+Commands are entered over the USB serial console or as admin over the mesh.
+
+1. On the **source**, get its public key:
+   ```
+   get public.key
+   ```
+   With GPS there is nothing else to set. Without it, set its clock:
+   ```
+   set timesync.time 1767225600
+   ```
+2. On each **relay**, trust the node one hop closer to the source, then enable relaying:
+   ```
+   set timesync.trust <that node's public key>
+   set timesync.relay on
+   ```
+3. On each **listener**, set the same trust entry. Leave relaying off.
+
+A node only takes time from a trusted node it hears **directly** (zero-hop). Relays carry it further.
+
+Check the result with `timesync` (see [Reading the status](#reading-the-status)).
+
+The first update arrives with the source's next zero-hop advert. Run `advert.zerohop` on the source to avoid waiting.
+
+## Reading the status
+
+Run `timesync` over USB, or as admin over the mesh, to see whether a relay or listener is following a time source or freewheeling:
+
+```
+TimeSync: on, relay: on, own clock: none, trust: 1
+Stratum: 2, interval: 60m
+Last: A1B2C3D4 +12s, 340s ago
+Adj: 3
+```
+
+`Stratum` is the line to read:
+
+| Stratum | Meaning |
+|---|---|
+| `1` | The node has its own source (GPS or a set time) |
+| `2` or higher | It heard a trusted source in the last 3 hours, this many steps from real time |
+| `freewheeling` | Nothing trusted heard in 3 hours, or nothing since reboot |
+
+The other lines:
+
+- `own clock` is `gps` or `feed` (set with `set timesync.time`) on a source, otherwise `none`.
+- `Last` shows which node last moved the clock (the start of its public key), by how much, and how long ago.
+- `Adj` counts how many times the clock has been moved since reboot.
+
+`Last` and `Adj` only count actual changes. A synced node whose clock is already within 2 seconds can show `Last: -none-`, so go by `Stratum`. The status does not say how long ago the source was last heard, only that it was within 3 hours.
+
+Companion radios do not take part in time sync, so they show nothing about it. From a companion, log in to a relay as admin and run `timesync`.
+
+## When the clock changes
+
+A trusted neighbour's advert is used when all of these hold:
+
+- Time sync is on, and this node has no GPS or manual time of its own. Its own source always wins.
+- The advert was heard zero-hop: not flooded, relayed or shared from an app.
+- The sender is a repeater, room server or sensor advertising a good clock, and is on the trust list.
+- While this node is synced, the sender's stratum is lower than its own.
+- The time is between 2025 and 2050 and newer than the last advert from that sender.
+
+The clock moves, forwards or backwards, when it differs by more than 2 seconds. Accuracy is whole seconds; expect a second or two of error per hop.
+
+A node that passes time on sends a zero-hop advert a few seconds after first hearing its source, then every `timesync.interval` minutes. These adverts use airtime.
+
+## Commands
+
+See [Time Sync in CLI Commands](./cli_commands.md#time-sync).
+
+## Feeding a source from a computer
+
+A node without GPS can be fed over USB by a computer that reads the time from **NMEA over serial** (a GPS receiver or a clock) or from an NTP server. The computer runs `bin/timesync_feed.py`, which sends `set timesync.time` to the node. The node is then a stratum 1 source.
+
+```sh
+pip install pyserial
+```
+
+It needs Python 3.8 or later.
+
+### NMEA over serial
+
+You need two serial ports: one for the node and one for the time device. Use a USB adapter that matches the device's signal level, RS-232 or TTL.
+
+First check what the tool reads, without touching a node:
+
+```sh
+bin/timesync_feed.py --clock-port /dev/ttyUSB1 --clock-baud 9600 --dry-run --once
+```
+
+Then feed the node:
+
+```sh
+bin/timesync_feed.py --node /dev/ttyUSB0 --clock-port /dev/ttyUSB1 --clock-baud 9600
+```
+
+Port names depend on the computer, for example `/dev/ttyUSB0` on Linux, `/dev/cu.usbserial-0001` on macOS or `COM3` on Windows. The port is opened as 8N1, and `--clock-baud` defaults to 9600.
+
+| `--format` | Reads |
+|---|---|
+| `rmc` (default) | NMEA RMC, only while its status is `A` (receiver locked) |
+| `zda` | NMEA ZDA. It has no lock flag, so a device that lost its reference is still believed |
+| `nmea` | Either of the two |
+| `strptime` | Another text format, given with `--strptime-format`, in UTC |
+
+Prefer RMC if the device can send it. Lines with a bad NMEA checksum are ignored.
+
+### From an NTP server
+
+```sh
+bin/timesync_feed.py --node /dev/ttyUSB0 --ntp pool.ntp.org
+```
+
+### Fine tuning
+
+A serial line starts some time after the second it states, often a few hundred milliseconds. To measure that delay against an NTP server:
+
+```sh
+bin/timesync_feed.py --clock-port /dev/ttyUSB1 --calibrate-ntp pool.ntp.org
+```
+
+It prints the `--line-offset-ms` value to add from then on. The node counts whole seconds, so this matters only when the delay is large.
+
+| Option | Meaning |
+|---|---|
+| `--interval` | Seconds between updates: 900 by default, under 3600 |
+| `--line-offset-ms` | Delay of the serial line after the time it states |
+| `--mark` | Which byte of the line marks the time: `first` (default) or `last` |
+| `--latency-ms` | Delay between sending the command and the node applying it |
+| `--once` | Set the time once and exit |
+
+`--help` lists them all.
+
+### Keeping it running
+
+The tool runs until stopped and logs each update. A failed update is logged and tried again at the next interval. If a USB adapter is unplugged, restart the tool. The node stops acting as a source an hour after the last update.
+
+One copy feeds one node. Only one program can read a serial time device, so feed other nodes from NTP, or let them follow the first node over LoRa.
+
+## Limits
+
+- A compromised relay can feed any time to the nodes that trust it. There is no second-source confirmation.
+- A trust entry shorter than a whole key is matched on 4-8 bytes. Give the whole key where it matters.
+- If a source's clock ran ahead and was corrected back, its adverts look like replays until its time passes the remembered one, or the listener reboots.
+- Replay protection is held in memory. After a reboot, an old recorded advert is accepted once.
