@@ -43,6 +43,25 @@ Check the result with `timesync` (see [Reading the status](#reading-the-status))
 
 The first update arrives with the source's next zero-hop advert. Run `advert.zerohop` on the source to avoid waiting.
 
+## Finding sources to trust
+
+Run `timesync.heard` on a node to list the neighbours it hears directly that are advertising time, trusted or not:
+
+```
+A1B2C3D4 s1 5m
+9F8E7D6C s2 41m*
+```
+
+Each line is the start of the node's public key, its stratum, and how long ago it was heard. `*` marks a node already on the trust list. The list holds the 8 most recently heard over the last 24 hours, and starts empty after a reboot. Nodes send their zero-hop advert every hour by default, so give it that long to fill.
+
+To trust one, add its 8 characters to the trust list. `set timesync.trust` replaces the whole list, so include the entries from `get timesync.trust` that you want to keep:
+
+```
+set timesync.trust 9f8e7d6c,a1b2c3d4
+```
+
+A short entry is matched on 4 bytes. Where it matters, look up the node's whole public key and use that.
+
 ## Reading the status
 
 Run `timesync` over USB, or as admin over the mesh, to see whether a relay or listener is following a time source or freewheeling:
@@ -65,10 +84,10 @@ Adj: 3
 The other lines:
 
 - `own clock` is `gps`, `ntp` or `feed` (set with `set timesync.time`) on a source, otherwise `none`.
-- `Last` shows which node last moved the clock (the start of its public key), by how much, and how long ago.
+- `Last` shows which node this one last synced from (the start of its public key), how far ahead of this node's clock it was, and how long ago.
 - `Adj` counts how many times the clock has been moved since reboot.
 
-`Last` and `Adj` only count actual changes. A synced node whose clock is already within 2 seconds can show `Last: -none-`, so go by `Stratum`. The status does not say how long ago the source was last heard, only that it was within 3 hours.
+A difference of 2 seconds or less leaves the clock alone: `Last` is updated, `Adj` is not.
 
 Companion radios do not take part in time sync, so they show nothing about it. From a companion, log in to a relay as admin and run `timesync`.
 
