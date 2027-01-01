@@ -1292,6 +1292,13 @@ See [Time Sync](./timesync.md) for how it works and how to set it up.
 
 ---
 
+#### List neighbours advertising time
+**Usage:** `timesync.heard`
+
+Lists the nodes heard directly that advertise time, newest first: key prefix, stratum, minutes since heard, and `*` if trusted. See [Finding sources to trust](./timesync.md#finding-sources-to-trust).
+
+---
+
 #### View or change whether time sync is on
 **Usage:**
 - `get timesync`
