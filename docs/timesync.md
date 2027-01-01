@@ -48,27 +48,43 @@ The first update arrives with the source's next zero-hop advert. Run `advert.zer
 Run `timesync.heard` on a node to list the neighbours it hears directly that are advertising time, trusted or not:
 
 ```
-A1B2C3D4 s1 5m
-9F8E7D6C s2 41m*
+A1B2C3D4E5F60718 s1 5m
+9F8E7D6C1A2B3C4D s2 41m*
 ```
 
-Each line is the start of the node's public key, its stratum, and how long ago it was heard. `*` marks a node already on the trust list. The list holds the 8 most recently heard over the last 24 hours, and starts empty after a reboot. Nodes send their zero-hop advert every hour by default, so give it that long to fill.
+Each line is the first 16 characters of the node's public key, its stratum, and how long ago it was heard. `*` marks a node already on the trust list. The list holds the 6 most recently heard over the last 24 hours, and starts empty after a reboot. Nodes send their zero-hop advert every hour by default, so give it that long to fill.
 
-To trust one, add its 8 characters to the trust list. `set timesync.trust` replaces the whole list, so include the entries from `get timesync.trust` that you want to keep:
+To trust one, add its 16 characters (or its whole public key) to the trust list. `set timesync.trust` replaces the whole list, so include the entries from `get timesync.trust` that you want to keep:
 
 ```
-set timesync.trust 9f8e7d6c,a1b2c3d4
+set timesync.trust 9f8e7d6c1a2b3c4d,a1b2c3d4e5f60718
 ```
 
-A short entry is matched on 4 bytes. Where it matters, look up the node's whole public key and use that.
+Entries of 8 to 14 characters saved by earlier versions still work, but cannot be entered again.
+
+## Limits on a trusted source
+
+A trusted node can be wrong, or turn against you. These limits apply on their own, with nothing to set.
+
+| Trusted sources heard in the last 65 minutes | Mode | What happens |
+|---|---|---|
+| 2 or more | `quorum` | The first sync, and any step over 60 seconds, needs two of them to agree within 5 seconds |
+| 1 | `single` | Once the clock has been good since boot, sources can move it at most 60 seconds net in each 24 hours |
+
+- **After a reboot**, with two or more nodes on the trust list, the node waits for two to agree. If only one has been heard after 65 minutes, it takes that one's time.
+- **The first sync is otherwise unlimited**, because an unset clock can be years out.
+- **Agreement needs independent sources.** Two relays fed by the same node will agree even when it is wrong.
+- A large honest correction on a node with one source needs a reboot.
+
+Keep trusted sources at the default advert interval (60 minutes) or faster, or they can miss the 65-minute window.
 
 ## Reading the status
 
 Run `timesync` over USB, or as admin over the mesh, to see whether a relay or listener is following a time source or freewheeling:
 
 ```
-TimeSync: on, relay: on, own clock: none, trust: 1
-Stratum: 2, interval: 60m
+TimeSync: on, relay: on, own clock: none, trust: 2
+Stratum: 2, mode: quorum (2 heard)
 Last: A1B2C3D4 +12s, 340s ago
 Adj: 3
 ```
@@ -83,6 +99,9 @@ Adj: 3
 
 The other lines:
 
+- `mode` is `quorum` or `single` (see [Limits on a trusted source](#limits-on-a-trusted-source)).
+- A `Waiting:`, `Conflict:` or `Rejected:` line appears when a trusted source was not followed, with its key and how far ahead of this node it was. `Waiting` means the node just booted and wants a second source, `Conflict` that two or more are heard and none agrees with it, and `Rejected` that it would pass the 60-second limit.
+- The advert interval is shown by `get timesync.interval`.
 - `own clock` is `gps`, `ntp` or `feed` (set with `set timesync.time`) on a source, otherwise `none`.
 - `Last` shows which node this one last synced from (the start of its public key), how far ahead of this node's clock it was, and how long ago.
 - `Adj` counts how many times the clock has been moved since reboot.
@@ -101,7 +120,7 @@ A trusted neighbour's advert is used when all of these hold:
 - While this node is synced, the sender's stratum is lower than its own.
 - The time is between 2025 and 2050 and newer than the last advert from that sender.
 
-The clock moves, forwards or backwards, when it differs by more than 2 seconds. Accuracy is whole seconds; expect a second or two of error per hop.
+The [limits above](#limits-on-a-trusted-source) also have to allow it. The clock moves, forwards or backwards, when it differs by more than 2 seconds. Accuracy is whole seconds; expect a second or two of error per hop.
 
 A node that passes time on sends a zero-hop advert a few seconds after first hearing its source, then every `timesync.interval` minutes. These adverts use airtime.
 
@@ -206,7 +225,7 @@ One copy feeds one node. Only one program can read a serial time device, so feed
 
 ## Limits
 
-- A compromised relay can feed any time to the nodes that trust it. There is no second-source confirmation.
-- A trust entry shorter than a whole key is matched on 4-8 bytes. Give the whole key where it matters.
+- A node with one source takes any time from it at the first sync after boot. With two, a lone one is taken if the other is not heard for the first 65 minutes.
+- A trust entry is matched on the first 8 bytes of the key.
 - If a source's clock ran ahead and was corrected back, its adverts look like replays until its time passes the remembered one, or the listener reboots.
 - Replay protection is held in memory. After a reboot, an old recorded advert is accepted once.
