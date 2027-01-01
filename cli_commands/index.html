@@ -4671,8 +4671,9 @@ region save
 - <code>get timesync.trust</code>
 - <code>set timesync.trust &lt;keys&gt;</code></p>
 <p><strong>Parameters:</strong>
-- <code>keys</code>: up to 8 public keys separated by commas (whole 64-character keys, or prefixes of 8-16 hex characters), or <code>none</code></p>
+- <code>keys</code>: up to 8 public keys separated by commas (whole 64-character keys, or their first 16 characters), or <code>none</code></p>
 <p><strong>Default:</strong> <code>none</code></p>
+<p><strong>Note:</strong> With two or more keys, agreement between sources is required as described in <a href="../timesync/#limits-on-a-trusted-source">Limits on a trusted source</a>.</p>
 <hr />
 <h4 id="view-or-change-the-advert-interval-used-to-pass-time-on">View or change the advert interval used to pass time on</h4>
 <p><strong>Usage:</strong>
