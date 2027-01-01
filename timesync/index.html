@@ -711,6 +711,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#finding-sources-to-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding sources to trust
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reading-the-status" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -887,6 +898,17 @@
     <span class="md-ellipsis">
       
         Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-sources-to-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding sources to trust
       
     </span>
   </a>
@@ -1093,6 +1115,16 @@
 <p>A node only takes time from a trusted node it hears <strong>directly</strong> (zero-hop). Relays carry it further.</p>
 <p>Check the result with <code>timesync</code> (see <a href="#reading-the-status">Reading the status</a>).</p>
 <p>The first update arrives with the source's next zero-hop advert. Run <code>advert.zerohop</code> on the source to avoid waiting.</p>
+<h2 id="finding-sources-to-trust">Finding sources to trust</h2>
+<p>Run <code>timesync.heard</code> on a node to list the neighbours it hears directly that are advertising time, trusted or not:</p>
+<pre><code>A1B2C3D4 s1 5m
+9F8E7D6C s2 41m*
+</code></pre>
+<p>Each line is the start of the node's public key, its stratum, and how long ago it was heard. <code>*</code> marks a node already on the trust list. The list holds the 8 most recently heard over the last 24 hours, and starts empty after a reboot. Nodes send their zero-hop advert every hour by default, so give it that long to fill.</p>
+<p>To trust one, add its 8 characters to the trust list. <code>set timesync.trust</code> replaces the whole list, so include the entries from <code>get timesync.trust</code> that you want to keep:</p>
+<pre><code>set timesync.trust 9f8e7d6c,a1b2c3d4
+</code></pre>
+<p>A short entry is matched on 4 bytes. Where it matters, look up the node's whole public key and use that.</p>
 <h2 id="reading-the-status">Reading the status</h2>
 <p>Run <code>timesync</code> over USB, or as admin over the mesh, to see whether a relay or listener is following a time source or freewheeling:</p>
 <pre><code>TimeSync: on, relay: on, own clock: none, trust: 1
@@ -1126,10 +1158,10 @@ Adj: 3
 <p>The other lines:</p>
 <ul>
 <li><code>own clock</code> is <code>gps</code>, <code>ntp</code> or <code>feed</code> (set with <code>set timesync.time</code>) on a source, otherwise <code>none</code>.</li>
-<li><code>Last</code> shows which node last moved the clock (the start of its public key), by how much, and how long ago.</li>
+<li><code>Last</code> shows which node this one last synced from (the start of its public key), how far ahead of this node's clock it was, and how long ago.</li>
 <li><code>Adj</code> counts how many times the clock has been moved since reboot.</li>
 </ul>
-<p><code>Last</code> and <code>Adj</code> only count actual changes. A synced node whose clock is already within 2 seconds can show <code>Last: -none-</code>, so go by <code>Stratum</code>. The status does not say how long ago the source was last heard, only that it was within 3 hours.</p>
+<p>A difference of 2 seconds or less leaves the clock alone: <code>Last</code> is updated, <code>Adj</code> is not.</p>
 <p>Companion radios do not take part in time sync, so they show nothing about it. From a companion, log in to a relay as admin and run <code>timesync</code>.</p>
 <h2 id="when-the-clock-changes">When the clock changes</h2>
 <p>A trusted neighbour's advert is used when all of these hold:</p>
