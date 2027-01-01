@@ -50,5 +50,9 @@ public:
   }
 
   // true when a zero-hop advert should go out now
-  bool advertDue(mesh::RNG& rng) { return _sync.advertDue(millis(), ownClock(), rng.nextInt(2000, 8000)); }
+  // also takes a lone source's time once the wait after boot is over
+  bool advertDue(mesh::RNG& rng) {
+    _sync.poll(_rtc, ownClock(), millis());
+    return _sync.advertDue(millis(), ownClock(), rng.nextInt(2000, 8000));
+  }
 };

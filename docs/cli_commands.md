@@ -1331,9 +1331,11 @@ Lists the nodes heard directly that advertise time, newest first: key prefix, st
 - `set timesync.trust <keys>`
 
 **Parameters:**
-- `keys`: up to 8 public keys separated by commas (whole 64-character keys, or prefixes of 8-16 hex characters), or `none`
+- `keys`: up to 8 public keys separated by commas (whole 64-character keys, or their first 16 characters), or `none`
 
 **Default:** `none`
+
+**Note:** With two or more keys, agreement between sources is required as described in [Limits on a trusted source](./timesync.md#limits-on-a-trusted-source).
 
 ---
 
